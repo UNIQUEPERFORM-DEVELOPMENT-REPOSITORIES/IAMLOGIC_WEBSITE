@@ -661,6 +661,8 @@ a.chip:hover { border-color: var(--indigo-400); }
   letter-spacing: 0.12em; color: var(--slate-500); margin-bottom: 0.75rem;
 }
 .nav-group ul { display: flex; flex-direction: column; gap: 0.25rem; }
+.nav-group__sub { margin-top: 1.25rem; }
+.nav-group__sub .nav-group__heading { margin-bottom: 0.25rem; }
 .nav-group a {
   display: block;
   border-radius: 0.5rem;

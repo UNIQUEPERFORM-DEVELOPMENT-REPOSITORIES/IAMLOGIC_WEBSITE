@@ -127,7 +127,10 @@
         {
           heading: "Tools",
           links: [
-            { label: "IamLogic Infra Reckoner", href: "reckoner/on-prem/", description: "Size an on-premise Access Manager or IGA deployment from measured load-test capacity" }
+            { label: "IamLogic Infra Reckoner", href: "reckoner/on-prem/", description: "Size an on-premise Access Manager or IGA deployment from measured load-test capacity" },
+            { subheading: "Compare Platforms" },
+            { label: "IamLogic IGA vs leading IGA platforms", href: "compare/iga-platform-comparison/", description: "What to look for in an IGA platform, and how IamLogic IGA handles it" },
+            { label: "Access Manager vs leading IAM / SSO platforms", href: "compare/iam-sso-platform-comparison/", description: "What to look for in an IAM or SSO platform, and how Access Manager handles it" }
           ]
         }
       ]
@@ -361,6 +364,7 @@
       var mega = item.groups.length > 1;
       var panel = item.groups.map(function (g) {
         var links = g.links.map(function (l) {
+          if (l.subheading) return '<li class="nav-group__sub"><p class="nav-group__heading">' + esc(l.subheading) + "</p></li>";
           return '<li><a href="' + url(l.href) + '"><span class="nav-group__label">' + esc(l.label) + "</span>" +
             (l.description ? '<span class="nav-group__desc">' + esc(l.description) + "</span>" : "") + "</a></li>";
         }).join("");
@@ -377,6 +381,7 @@
       }
       var groups = item.groups.map(function (g) {
         var links = g.links.map(function (l) {
+          if (l.subheading) return '<p class="nav-mobile__group-heading">' + esc(l.subheading) + "</p>";
           return '<a class="nav-mobile__sublink" href="' + url(l.href) + '">' + esc(l.label) + "</a>";
         }).join("");
         return '<p class="nav-mobile__group-heading">' + esc(g.heading) + "</p>" + links;
