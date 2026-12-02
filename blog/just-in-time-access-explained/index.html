@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Just-in-Time (JIT) Access Explained: How It Works and When to Use It | IamLogic</title>
+  <meta name="description" content="Just-in-time (JIT) access grants privileges only when needed and removes them automatically. Learn how JIT works, when to use it and how to set it up."/>
+  <meta name="author" content="IamLogic">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://iamlogic.com/blog/just-in-time-access-explained/">
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <meta name="theme-color" content="#3a2a85">
+
+  <!-- Open Graph / X — share cards for this article -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="IamLogic">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Just-in-Time (JIT) Access Explained: How It Works and When to Use It | IamLogic">
+  <meta property="og:description" content="Just-in-time (JIT) access grants privileges only when needed and removes them automatically. Learn how JIT works, when to use it and how to set it up.">
+  <meta property="og:url" content="https://iamlogic.com/blog/just-in-time-access-explained/">
+  <meta property="og:image" content="https://iamlogic.com/assets/og/home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IamLogic — Just-in-time access explained">
+  <meta property="article:published_time" content="2026-12-02">
+  <meta property="article:modified_time" content="2026-12-02">
+  <meta property="article:section" content="Identity Governance">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Just-in-Time (JIT) Access Explained: How It Works and When to Use It | IamLogic">
+  <meta name="twitter:description" content="Just-in-time (JIT) access grants privileges only when needed and removes them automatically. Learn how JIT works, when to use it and how to set it up.">
+  <meta name="twitter:image" content="https://iamlogic.com/assets/og/home.png">
+
+  <link rel="preload" href="../../assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/main.js" defer></script>
+  <script src="../../assets/blog.js" defer></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://iamlogic.com/blog/just-in-time-access-explained/#article",
+  "mainEntityOfPage": {
+    "@id": "https://iamlogic.com/blog/just-in-time-access-explained/#webpage"
+  },
+  "url": "https://iamlogic.com/blog/just-in-time-access-explained/",
+  "headline": "Just-in-Time Access Explained: How It Works and When to Use It",
+  "description": "Just-in-time (JIT) access grants privileges only when needed and removes them automatically. Learn how JIT works, when to use it and how to set it up.",
+  "image": "https://iamlogic.com/assets/og/home.png",
+  "articleSection": "Identity Governance",
+  "inLanguage": "en-IN",
+  "wordCount": 518,
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "isPartOf": {
+    "@id": "https://iamlogic.com/blog/#blog"
+  },
+  "author": {
+    "@type": "Organization",
+    "@id": "https://iamlogic.com/#organization",
+    "name": "IamLogic"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://iamlogic.com/#organization",
+    "name": "IamLogic",
+    "url": "https://iamlogic.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "@id": "https://iamlogic.com/#logo",
+      "url": "https://iamlogic.com/apple-touch-icon.png",
+      "contentUrl": "https://iamlogic.com/apple-touch-icon.png",
+      "width": 180,
+      "height": 180,
+      "caption": "IamLogic"
+    }
+  }
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://iamlogic.com/blog/just-in-time-access-explained/#webpage",
+  "url": "https://iamlogic.com/blog/just-in-time-access-explained/",
+  "name": "Just-in-Time (JIT) Access Explained: How It Works and When to Use It | IamLogic",
+  "isPartOf": {
+    "@id": "https://iamlogic.com/#website"
+  },
+  "breadcrumb": {
+    "@id": "https://iamlogic.com/blog/just-in-time-access-explained/#breadcrumb"
+  }
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://iamlogic.com/blog/just-in-time-access-explained/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://iamlogic.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://iamlogic.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Just-in-time access explained",
+      "item": "https://iamlogic.com/blog/just-in-time-access-explained/"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://iamlogic.com/blog/just-in-time-access-explained/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does just-in-time access mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It means a user gets access to a resource only for a requested period, and the access is removed automatically when the period ends."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is JIT different from role-based access?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Roles grant access that lasts until it is changed. JIT grants access for a period. They work together: roles for everyday access, JIT for sensitive and occasional access."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who approves a JIT request in IamLogic IGA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The request goes through an approval chain: the resource owner, then the application owner, then the default approver."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is IamLogic a PAM product?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. IamLogic IAM secures PAM applications with SSO, MFA and context-aware access policies, while IamLogic IGA governs just-in-time (JIT) access to PAM resources."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T5LC3HBB"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header id="site-header"></header>
+  <main id="main">
+    <article class="article article--post">
+      <div class="container">
+        <div class="article-shell">
+          <nav class="breadcrumbs breadcrumbs--blog" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="../../">Home</a></li>
+              <li><span aria-hidden="true">/</span><a href="../../blog/">Blog</a></li>
+              <li><span aria-hidden="true">/</span><span aria-current="page">Just-in-time access explained</span></li>
+            </ol>
+          </nav>
+
+          <header class="article-head">
+            <p class="article-eyebrow">Identity Governance</p>
+            <h1>Just-in-Time Access Explained: How It Works and When to Use It</h1>
+            <ul class="article-meta">
+              <li><strong>IamLogic team</strong></li>
+              <li>Last updated <time datetime="2026-12-02">2 December 2026</time></li>
+              <li>3 min read</li>
+              <li class="share-inline" data-share-inline>
+                <button type="button" class="share-inline__toggle" aria-expanded="false" aria-label="Share this article">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 13.5 6.8 4"></path><path d="m15.4 6.5-6.8 4"></path></svg>
+                  Share
+                </button>
+              </li>
+            </ul>
+          </header>
+
+          <div class="article-intro">
+            <div class="stack"><p><strong>Just-in-time (JIT) access gives a person access to a resource for a requested period only, and removes it automatically when the period ends.</strong> It replaces standing privileges, which stay in place whether anyone needs them or not, and which attackers and mistakes can use at any time.</p><p>This article explains how JIT works, where it makes most sense, and what to put in place.</p></div>
+          </div>
+
+          <div class="article-layout">
+            <aside class="article-rail">
+              <div class="rail-inner">
+                <div class="rail-seg rail-seg--toc">
+                  <details class="toc" data-toc data-rail-card open>
+                    <summary>Table of contents</summary>
+                  </details>
+                </div>
+                <div class="rail-seg rail-seg--related">
+                  <div class="rail-stack">
+                    <details class="rail-related" data-rail-card open>
+                      <summary>Related resources</summary>
+                      <nav class="rail-nav" aria-label="Related resources">
+                        <ul class="rail-list">
+                          <li><a href="../../products/identity-governance/" data-blog-track="related_click">
+                            <span class="rail-list__cat">Product</span>
+                            <span class="rail-list__title">IamLogic IGA</span>
+                          </a></li>
+                          <li><a href="../../solutions/zero-trust-access/" data-blog-track="related_click">
+                            <span class="rail-list__cat">Solution</span>
+                            <span class="rail-list__title">Zero Trust access</span>
+                          </a></li>
+                          <li><a href="../../resources/case-studies/sso-mfa-privileged-access-protection/" data-blog-track="related_click">
+                            <span class="rail-list__cat">Case study</span>
+                            <span class="rail-list__title">SSO/MFA for privileged access</span>
+                          </a></li>
+                        </ul>
+                      </nav>
+                    </details>
+                    <details class="rail-recent" data-rail-card data-related-posts open>
+                      <summary>Related articles</summary>
+                      <nav class="rail-nav" aria-label="Related articles">
+                        <ul class="rail-list">
+                          <li><a href="../../blog/access-certification-rubber-stamping/" data-blog-track="recent_click">
+                            <span class="rail-list__cat">Identity Governance</span>
+                            <span class="rail-list__title">Access Certification Campaigns</span>
+                          </a></li>
+                          <li><a href="../../blog/control-breach-detection/" data-blog-track="recent_click">
+                            <span class="rail-list__cat">Identity Governance</span>
+                            <span class="rail-list__title">Control Breach Detection</span>
+                          </a></li>
+                          <li><a href="../../blog/identity-governance-challenges/" data-blog-track="recent_click">
+                            <span class="rail-list__cat">Identity Governance</span>
+                            <span class="rail-list__title">Identity Governance Challenges</span>
+                          </a></li>
+                        </ul>
+                        <a class="rail-more" href="../../blog/">All articles &rarr;</a>
+                      </nav>
+                    </details>
+                  </div>
+                </div>
+                <div class="rail-seg rail-seg--cta">
+                  <div class="rail-cta">
+                    <p class="rail-cta__title">Automate Governance with IamLogic IGA</p>
+                    <ul class="check-list rail-cta__list">
+                      <li>Access certifications with sign-off trails</li>
+                      <li>SoD checks at request and provisioning</li>
+                      <li>Role mining and role management</li>
+                      <li>Full request-to-grant audit trail</li>
+                    </ul>
+                    <div class="rail-cta__actions">
+                      <a class="btn btn--on-dark btn--block" href="../../demo/" data-blog-track="cta_demo">Request a Demo <i data-icon="arrow-right"></i></a>
+                      <a class="btn btn--ghost-dark btn--block" href="../../contact/" data-blog-track="cta_contact">Contact Us</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <div class="article-main">
+              <aside class="key-takeaways">
+                <h2>Key takeaways</h2>
+                <ul class="check-list">
+                <li>JIT replaces permanent access with access for a requested period.</li>
+                <li>A JIT request needs a period, a justification and an approval.</li>
+                <li>Access is removed automatically at expiry, so no one has to remember.</li>
+                <li>JIT suits sensitive and infrequent access, such as administrators and production systems.</li>
+                <li>Every request, approval and removal should be recorded.</li>
+                </ul>
+              </aside>
+
+              <div class="article__body">
+
+                <section><h2 id="what-is-just-in-time-access">What Is Just-in-Time Access?</h2><div class="stack"><p>With standing access, a person holds a permission continuously, even if they use it twice a year. With JIT access, they request it when they need it, for how long they need it, and lose it afterwards. The less time a privilege exists, the less time it can be misused.</p><p>JIT is closely tied to <strong>least privilege</strong>: people should hold the minimum access they need, for the minimum time.</p></div></section>
+
+                <section><h2 id="how-jit-access-works">How JIT Access Works</h2><div class="stack"><p>In IamLogic IGA, JIT follows four steps:</p><ul class="dot-list mt-6 no-li-flex"><li><strong>Request</strong>: the user requests access to a resource for a stated period, with a justification.</li><li><strong>Approve</strong>: the request goes through an approval chain: the resource owner, then the application owner, then the default approver.</li><li><strong>Access for the period</strong>: once approved, access is granted for that period only.</li><li><strong>Removed at expiry</strong>: when the period ends, access is removed automatically.</li></ul></div></section>
+
+                <section><h2 id="where-jit-makes-most-sense">Where JIT Makes Most Sense</h2><div class="stack"><ul class="dot-list mt-6 no-li-flex"><li><strong>Administrator access</strong> to infrastructure and applications that is needed occasionally</li><li><strong>Production systems</strong>, where access is needed for a release or an incident</li><li><strong>Sensitive data</strong> that few people need regularly</li><li><strong>Vendor and contractor access</strong> for a defined piece of work</li><li><strong>Break-glass situations</strong> that need a record and an end</li></ul></div></section>
+
+                <section><h2 id="jit-vs-standing-access">JIT vs Standing Access</h2><div class="stack"><div class="table-wrap"><table class="control-table"><thead><tr><th scope="col"></th><th scope="col">Standing access</th><th scope="col">Just-in-time access</th></tr></thead><tbody><tr><td>Duration</td><td>Until someone removes it</td><td>For the requested period</td></tr><tr><td>Removal</td><td>Manual, often forgotten</td><td>Automatic at expiry</td></tr><tr><td>Approval</td><td>Once, when granted</td><td>Each time it is needed</td></tr><tr><td>Exposure</td><td>Constant</td><td>Limited to the period</td></tr><tr><td>Audit trail</td><td>Grant record only</td><td>Request, approval and removal</td></tr></tbody></table></div></div></section>
+
+                <section><h2 id="what-to-put-in-place">What to Put in Place</h2><div class="stack"><ul class="dot-list mt-6 no-li-flex"><li><strong>A clear list</strong> of resources that qualify for JIT</li><li><strong>An approval chain</strong> that is fast enough to use during an incident</li><li><strong>Period limits</strong> that fit the work, so people do not simply request the longest period</li><li><strong>A review of requests</strong>, to spot patterns that suggest someone needs a standing role instead</li><li><strong>A record</strong> of each request and removal for audit reviews</li></ul></div></section>
+
+                <section><h2 id="jit-pam-and-zero-trust">JIT, PAM and Zero Trust</h2><div class="stack"><p>JIT is often discussed with privileged access management (PAM). IamLogic is not a PAM product: IamLogic IAM secures PAM applications with SSO, MFA and context-aware access policies, while IamLogic IGA governs just-in-time (JIT) access to PAM resources. For a worked example, see our <a href="../../resources/case-studies/sso-mfa-privileged-access-protection/">privileged access case study</a>. JIT also supports a <a href="../../solutions/zero-trust-access/">Zero Trust</a> approach, where no access is assumed.</p></div></section>
+
+                <section><h2 id="how-iamlogic-iga-supports-jit">How IamLogic IGA Supports JIT</h2><div class="stack"><p><a href="../../products/identity-governance/">IamLogic IGA</a> supports time-bound requests through its access request process: catalogue, multi-level approval with delegation, mandatory justification, and a request-to-grant audit trail. Approvers use the web portal and email notifications. Role mining, access certifications and SoD rules work alongside JIT to keep standing access down.</p></div></section>
+
+              </div>
+
+              <section class="article-faq" id="faqs" aria-labelledby="faqs-heading">
+                <h2 id="faqs-heading">FAQs on Just-in-Time Access</h2>
+                <div class="faq">
+                  <details name="article-faq" open>
+                    <summary>What does just-in-time access mean?</summary>
+                    <p>It means a user gets access to a resource only for a requested period, and the access is removed automatically when the period ends.</p>
+                  </details>
+                  <details name="article-faq">
+                    <summary>How is JIT different from role-based access?</summary>
+                    <p>Roles grant access that lasts until it is changed. JIT grants access for a period. They work together: roles for everyday access, JIT for sensitive and occasional access.</p>
+                  </details>
+                  <details name="article-faq">
+                    <summary>Who approves a JIT request in IamLogic IGA?</summary>
+                    <p>The request goes through an approval chain: the resource owner, then the application owner, then the default approver.</p>
+                  </details>
+                  <details name="article-faq">
+                    <summary>Is IamLogic a PAM product?</summary>
+                    <p>No. IamLogic IAM secures PAM applications with SSO, MFA and context-aware access policies, while IamLogic IGA governs just-in-time (JIT) access to PAM resources.</p>
+                  </details>
+                </div>
+              </section>
+              <aside class="author-box">
+                <p class="author-box__avatar" aria-hidden="true">IL</p>
+                <div>
+                  <p class="author-box__eyebrow">About the author</p>
+                  <p class="author-box__name">IamLogic team</p>
+                  <p class="author-box__title">IamLogic — IAM and identity governance, designed, built and supported in India</p>
+                  <p class="author-box__bio">The IamLogic team builds Access Manager and IamLogic IGA from Bengaluru, and supports customers on single sign-on, MFA, identity governance and access reviews.</p>
+                  <p class="author-box__links"><a class="text-link" href="../../about/">About IamLogic</a><a class="text-link" href="../../contact/">Talk to the team</a></p>
+                </div>
+              </aside>
+
+              <div class="share" data-share></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>
