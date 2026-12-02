@@ -73,12 +73,6 @@ Key areas include:
 
 ## Featured Resources
 
-- [What Is Segregation of Duties in IAM? Examples, Rules and How to Enforce It](https://iamlogic.com/blog/what-is-segregation-of-duties-in-iam/)
-- [Role-Based vs Attribute-Based Access Control: How to Choose Between RBAC and ABAC](https://iamlogic.com/blog/rbac-vs-abac-access-control/)
-- [IGA Deployment Pitfalls: 7 Mistakes That Slow Identity Governance Projects Down](https://iamlogic.com/blog/identity-governance-deployment-pitfalls/)
-- [IAM for Regional Banks Under RBI Rules: Identity Controls That Matter Most](https://iamlogic.com/blog/iam-for-regional-banks-rbi-requirements/)
-- [Just-in-Time Access Explained: How It Works and When to Use It](https://iamlogic.com/blog/just-in-time-access-explained/)
-- [MFA for Kerberos and Service Accounts: How to Add a Second Factor at the Domain Controller](https://iamlogic.com/blog/mfa-for-kerberos-and-service-accounts/)
 - [Control Breach Detection: How to Catch Access Changes Made Outside Your Governance Process](https://iamlogic.com/blog/control-breach-detection/)
 - [Access Certification Campaigns: Why Reviews Get Rubber-Stamped and How to Fix Them](https://iamlogic.com/blog/access-certification-rubber-stamping/)
 - [Building a Cloud and On-Premises Identity Governance Strategy](https://iamlogic.com/blog/build-cloud-identity-governance-for-enterprise/)
