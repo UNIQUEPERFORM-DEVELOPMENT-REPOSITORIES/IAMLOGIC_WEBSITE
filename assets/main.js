@@ -129,8 +129,8 @@
           links: [
             { label: "IamLogic Infra Reckoner", href: "reckoner/on-prem/", description: "Size an on-premise Access Manager or IGA deployment from measured load-test capacity" },
             { subheading: "Compare Platforms" },
-            { label: "IamLogic IGA vs leading IGA platforms", href: "compare/iga-platform-comparison/", description: "What to look for in an IGA platform, and how IamLogic IGA handles it" },
-            { label: "Access Manager vs leading IAM / SSO platforms", href: "compare/iam-sso-platform-comparison/", description: "What to look for in an IAM or SSO platform, and how Access Manager handles it" }
+            { label: "Access Manager vs leading IAM / SSO platforms", href: "compare/iam-sso-platform-comparison/", description: "What to look for in an IAM or SSO platform, and how Access Manager handles it" },
+            { label: "IamLogic IGA vs leading IGA platforms", href: "compare/iga-platform-comparison/", description: "What to look for in an IGA platform, and how IamLogic IGA handles it" }
           ]
         }
       ]
