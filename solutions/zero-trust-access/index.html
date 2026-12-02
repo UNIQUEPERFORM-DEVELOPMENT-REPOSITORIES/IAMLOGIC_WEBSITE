@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
   <title>Zero Trust Access Management | IamLogic</title>
-  <meta name="description" content="Build Zero Trust access with adaptive MFA, context aware authentication and least privilege controls across on-premises and cloud environments, while improving identity security."/>
+  <meta name="description" content="Build Zero Trust access with context-aware authentication, least privilege and just-in-time access across on-premises and cloud environments."/>
   <meta name="author" content="IamLogic">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://iamlogic.com/solutions/zero-trust-access/">
@@ -19,7 +19,7 @@
   <meta property="og:site_name" content="IamLogic">
   <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="Zero Trust Access Management | IamLogic">
-  <meta property="og:description" content="Build Zero Trust access with adaptive MFA, context aware authentication and least privilege controls across on-premises and cloud environments, while improving identity security.">
+  <meta property="og:description" content="Build Zero Trust access with context-aware authentication, least privilege and just-in-time access across on-premises and cloud environments.">
   <meta property="og:url" content="https://iamlogic.com/solutions/zero-trust-access/">
   <meta property="og:image" content="https://iamlogic.com/assets/og/solutions-zero-trust-access.png">
   <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
   <meta property="og:image:alt" content="IamLogic — Zero Trust access, built on identity">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Zero Trust Access Management | IamLogic">
-  <meta name="twitter:description" content="Build Zero Trust access with adaptive MFA, context aware authentication and least privilege controls across on-premises and cloud environments, while improving identity security.">
+  <meta name="twitter:description" content="Build Zero Trust access with context-aware authentication, least privilege and just-in-time access across on-premises and cloud environments.">
   <meta name="twitter:image" content="https://iamlogic.com/assets/og/solutions-zero-trust-access.png">
   <meta name="twitter:image:alt" content="IamLogic — Zero Trust access, built on identity">
 
@@ -77,6 +77,47 @@
   ]
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://iamlogic.com/solutions/zero-trust-access/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is context-aware authentication?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Context-aware authentication decides how a login is verified from its context: location, IP address or network, time and device, plus custom Python policies. The outcome can be allow, deny, step up or notify."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is just-in-time access?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Just-in-time access gives a user access to a resource for a requested period only. In IamLogic IGA the request goes through an approval chain (resource owner, application owner, then default approver), access is granted for that period and removed automatically at expiry."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does IamLogic support least privilege?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "IamLogic IGA uses role mining, access certifications, segregation of duties rules and just-in-time access, so people hold the access they need and sensitive access is time-limited."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is IamLogic a PAM product?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. IamLogic IAM secures PAM applications with SSO, MFA and context-aware access policies, while IamLogic IGA governs just-in-time (JIT) access to PAM resources."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -92,7 +133,7 @@
             <li><span aria-hidden="true">/</span><a href="../../solutions/">Solutions</a></li><li><span aria-hidden="true">/</span><span aria-current="page">Zero Trust access</span></li></ol></nav></div>
         <p class="eyebrow eyebrow--dark">Use case</p>
         <h1>Zero Trust access, built on identity</h1>
-        <p class="hero__lead">Zero Trust starts from one premise: no login is trusted because of where it comes from. Every access is verified, every privilege is justified, and verification adapts to risk. IamLogic implements the identity pillar of Zero Trust — the pillar every other control depends on.</p>
+        <p class="hero__lead">Zero Trust starts from one premise: no login is trusted because of where it comes from. IamLogic covers the identity side: context-aware authentication that decides how each login is verified, and least privilege with just-in-time access for the accounts that need more.</p>
         <div class="hero__actions">
           <a class="btn btn--on-dark btn--lg" href="../../demo/">Request a Demo <i data-icon="arrow-right"></i></a>
           <a class="btn btn--ghost-dark btn--lg" href="../../contact/">Talk to an engineer</a>
@@ -106,7 +147,7 @@
         <div class="section-heading"><p class="eyebrow">The challenges</p><h2 class="h2">What we hear from teams like yours</h2></div>
         <div class="grid md:cols-3 mt-10">
           <div class="card"><h3 class="h3" style="font-size:1.125rem">Perimeter thinking persists</h3><p class="mt-2 text-muted" style="line-height:1.7">VPN-in-means-trusted is still the de facto model in most Indian enterprises — and attackers know it.</p></div>
-          <div class="card"><h3 class="h3" style="font-size:1.125rem">Static authentication</h3><p class="mt-2 text-muted" style="line-height:1.7">The same password prompt for a routine app and a payment system ignores risk entirely.</p></div>
+          <div class="card"><h3 class="h3" style="font-size:1.125rem">Static authentication</h3><p class="mt-2 text-muted" style="line-height:1.7">The same password prompt for a routine app and a payment system ignores the context of the login entirely.</p></div>
           <div class="card"><h3 class="h3" style="font-size:1.125rem">Privilege accumulation</h3><p class="mt-2 text-muted" style="line-height:1.7">Least privilege fails silently as users collect entitlements over years.</p></div>
         </div>
       </div>
@@ -118,12 +159,12 @@
         <div class="grid md:cols-2 mt-10">
           <div class="card" style="padding:1.75rem">
             <p class="eyebrow">Access Manager</p>
-            <div class="mt-4"><ul class="check-list"><li>Adaptive authentication that evaluates geolocation, IP, time and custom Python-scripted signals on every login</li><li>Step-up MFA for sensitive applications: WebAuthn, push notifications, TOTP and more</li><li>SSO as the single, policy-enforced front door to every application — modern and legacy</li><li>RADIUS integration to bring VPN and network access under the same policy engine</li></ul></div>
+            <div class="mt-4"><ul class="check-list"><li>Adaptive authentication that evaluates geolocation, IP, time and custom Python-scripted signals on every login</li><li>Step-up MFA for sensitive applications: WebAuthn, push notifications, TOTP (Google Authenticator) and more</li><li>SSO as the single, policy-enforced front door to every application — modern and legacy</li><li>RADIUS integration to bring VPN and network access under the same policy engine</li></ul></div>
             <div class="mt-6"><a class="btn btn--secondary" href="../../products/access-manager/">Explore Access Manager</a></div>
           </div>
           <div class="card" style="padding:1.75rem">
             <p class="eyebrow">IamLogic IGA</p>
-            <div class="mt-4"><ul class="check-list"><li>Least privilege enforced continuously through certifications and role management</li><li>Just-in-time access replacing standing privileges for sensitive roles</li><li>SoD policies preventing high-risk permission combinations from ever forming</li></ul></div>
+            <div class="mt-4"><ul class="check-list"><li>Least privilege supported through role mining, access certifications and SoD rules</li><li>Just-in-time access: access for a requested period only, removed automatically at expiry</li><li>SoD rules checked when access is requested and when it is provisioned</li></ul></div>
             <div class="mt-6"><a class="btn btn--secondary" href="../../products/identity-governance/">Explore IamLogic IGA</a></div>
           </div>
         </div>
@@ -132,6 +173,54 @@
 
     <section class="section">
       <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Context-aware authentication</p>
+          <h2 class="h2">Context-Aware Authentication</h2>
+          <p class="lead">Access Manager looks at the context of each login and decides what to do with it. Adaptive authentication here means the requirement changes with the context of the login.</p>
+        </div>
+        <div class="grid md:cols-3 mt-10">
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Signals</h3><p class="mt-2 text-muted" style="line-height:1.7">What the policy can look at on every login.</p><ul class="check-list mt-4"><li>Location</li><li>IP address or network</li><li>Time of day</li><li>Device</li><li>Custom signals written as Python policies</li></ul></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Outcomes</h3><p class="mt-2 text-muted" style="line-height:1.7">What the policy can do.</p><ul class="check-list mt-4"><li>Allow</li><li>Deny</li><li>Step up to a stronger factor, such as a push notification or a security key</li><li>Notify</li></ul></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Where it applies</h3><p class="mt-2 text-muted" style="line-height:1.7">The same policies cover cloud and on-premises applications, VPN sign-in through RADIUS and legacy web applications.</p></div>
+        </div>
+        <p class="mt-8 text-muted">See the factors and policies in <a class="text-link" href="../../products/access-manager/">Access Manager</a>.</p>
+      </div>
+    </section>
+    <section class="section section--muted">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Least privilege</p>
+          <h2 class="h2">Least Privilege Access Management</h2>
+          <p class="lead">Least privilege means people hold only the access they need. IamLogic IGA works on it from four directions.</p>
+        </div>
+        <div class="grid md:cols-2 lg:cols-4 mt-10">
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Role mining</h3><p class="mt-2 text-muted" style="line-height:1.7">Finds patterns in existing access and proposes roles, which go through approval.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Access certifications</h3><p class="mt-2 text-muted" style="line-height:1.7">Reviewers confirm or revoke access on a schedule, with a sign-off trail.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">SoD rules</h3><p class="mt-2 text-muted" style="line-height:1.7">Conflicting access is flagged when it is requested and when it is provisioned.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Just-in-time access</h3><p class="mt-2 text-muted" style="line-height:1.7">Sensitive access is granted for a period and removed automatically.</p></div>
+        </div>
+        <p class="mt-8 text-muted">Read more about <a class="text-link" href="../../solutions/access-reviews-audit/">access reviews</a> and <a class="text-link" href="../../products/identity-governance/">IamLogic IGA</a>.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Just-in-time access</p>
+          <h2 class="h2">Just-in-Time Access Management</h2>
+          <p class="lead">Just-in-time (JIT) access replaces standing privileges with access that exists only while it is needed. In IamLogic IGA it follows four steps.</p>
+        </div>
+        <div class="grid md:cols-2 lg:cols-4 mt-10">
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">1. Request</h3><p class="mt-2 text-muted" style="line-height:1.7">A user requests access to a resource for a stated period, with a justification.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">2. Approve</h3><p class="mt-2 text-muted" style="line-height:1.7">The request goes through an approval chain: the resource owner, then the application owner, then the default approver.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">3. Access for the period</h3><p class="mt-2 text-muted" style="line-height:1.7">Once approved, access is granted for that period only.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">4. Removed at expiry</h3><p class="mt-2 text-muted" style="line-height:1.7">When the period ends, the access is removed automatically.</p></div>
+        </div>
+        <p class="mt-8 text-muted maxw-3xl">IamLogic is not a PAM product. IamLogic IAM secures PAM applications with SSO, MFA and context-aware access policies, while IamLogic IGA governs just-in-time (JIT) access to PAM resources. See the <a class="text-link" href="../../resources/case-studies/sso-mfa-privileged-access-protection/">privileged access case study</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section--muted">
+      <div class="container">
         <div class="two-col">
           <div>
             <div class="section-heading"><p class="eyebrow">Outcomes</p><h2 class="h2">What changes</h2></div>
@@ -139,7 +228,7 @@
           </div>
           <div>
             <div class="section-heading"><p class="eyebrow">FAQ</p><h2 class="h2">Common questions</h2></div>
-            <div class="faq mt-8"><details><summary>Is Zero Trust achievable without ripping out our network?</summary><p>Yes — Zero Trust is an operating model, not a product purchase. Starting with identity (adaptive authentication + least-privilege governance) delivers most of the risk reduction without touching network architecture.</p></details></div>
+            <div class="faq mt-8"><details><summary>Is Zero Trust achievable without ripping out our network?</summary><p>Yes — Zero Trust is an operating model, not a product purchase. Starting with identity (adaptive authentication + least-privilege governance) delivers most of the risk reduction without touching network architecture.</p></details><details><summary>What is context-aware authentication?</summary><p>Context-aware authentication decides how a login is verified from its context: location, IP address or network, time and device, plus custom Python policies. The outcome can be allow, deny, step up or notify.</p></details><details><summary>What is just-in-time access?</summary><p>Just-in-time access gives a user access to a resource for a requested period only. In IamLogic IGA the request goes through an approval chain (resource owner, application owner, then default approver), access is granted for that period and removed automatically at expiry.</p></details><details><summary>How does IamLogic support least privilege?</summary><p>IamLogic IGA uses role mining, access certifications, segregation of duties rules and just-in-time access, so people hold the access they need and sensitive access is time-limited.</p></details><details><summary>Is IamLogic a PAM product?</summary><p>No. IamLogic IAM secures PAM applications with SSO, MFA and context-aware access policies, while IamLogic IGA governs just-in-time (JIT) access to PAM resources.</p></details></div>
           </div>
         </div>
       </div>

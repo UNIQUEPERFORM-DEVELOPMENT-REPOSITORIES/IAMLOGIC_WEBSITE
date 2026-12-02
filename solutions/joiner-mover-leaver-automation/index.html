@@ -77,6 +77,47 @@
   ]
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://iamlogic.com/solutions/joiner-mover-leaver-automation/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which applications can IamLogic IGA provision?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Applications with a built-in connector, such as Active Directory, Microsoft 365, Entra ID, AWS and Salesforce, applications reached through the SCIM connector, and custom applications through the Python connector framework. Applications without APIs are handled through ServiceNow or Zoho Desk tickets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How quickly do HR changes reach applications?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "HR data syncs on a schedule and changes apply when the sync runs. Changes sent to Access Manager apply at the user's next sign-in, and open sessions are not ended."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to access when an employee leaves?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The leaver action, which can be disable, deprovision or delete, is set for each application and runs when the HR sync picks up the change. Each step is recorded in the audit trail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does IamLogic IGA find orphaned or dormant accounts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Reports show orphaned and dormant accounts."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -139,8 +180,26 @@
           </div>
           <div>
             <div class="section-heading"><p class="eyebrow">FAQ</p><h2 class="h2">Common questions</h2></div>
-            <div class="faq mt-8"><details><summary>What HR systems can drive the lifecycle?</summary><p>Any system reachable through IamLogic's <a class="text-link" href="../../integrations/">Python-based connector framework</a> — commercial HRMS platforms, databases or file-based feeds. Non-API targets are handled via ticketing workflows.</p></details></div>
+            <div class="faq mt-8"><details><summary>What HR systems can drive the lifecycle?</summary><p>Any system reachable through IamLogic's <a class="text-link" href="../../integrations/">Python-based connector framework</a> — commercial HRMS platforms, databases or file-based feeds. Non-API targets are handled via ticketing workflows.</p></details><details><summary>Which applications can IamLogic IGA provision?</summary><p>Applications with a built-in connector, such as Active Directory, Microsoft 365, Entra ID, AWS and Salesforce, applications reached through the SCIM connector, and custom applications through the Python connector framework. Applications without APIs are handled through ServiceNow or Zoho Desk tickets.</p></details><details><summary>How quickly do HR changes reach applications?</summary><p>HR data syncs on a schedule and changes apply when the sync runs. Changes sent to Access Manager apply at the user's next sign-in, and open sessions are not ended.</p></details><details><summary>What happens to access when an employee leaves?</summary><p>The leaver action, which can be disable, deprovision or delete, is set for each application and runs when the HR sync picks up the change. Each step is recorded in the audit trail.</p></details><details><summary>Does IamLogic IGA find orphaned or dormant accounts?</summary><p>Yes. Reports show orphaned and dormant accounts.</p></details></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--muted">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Automated user provisioning</p>
+          <h2 class="h2">Automated User Provisioning Software</h2>
+          <p class="lead">IamLogic IGA turns changes in your HR data into account and access changes across your applications, and records each step.</p>
+        </div>
+        <div class="grid md:cols-3 mt-10">
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">HR system as the source</h3><p class="mt-2 text-muted" style="line-height:1.7">Zoho People is supported as an HR source. Other HR systems, such as SuccessFactors, Workday, Darwinbox or Keka, can feed the lifecycle through custom connectors, a CSV file or a database feed.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Built-in connectors</h3><p class="mt-2 text-muted" style="line-height:1.7">Connectors include Active Directory, Microsoft 365, Entra ID, Atlassian, AWS, AWS Identity Center, GCP, Salesforce, ServiceNow, Zoho People, Zoho Sprint, GitHub, GitBook, CyberArk PAM, Okta, generic databases, CSV and IamLogic Access Manager.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Anything else</h3><p class="mt-2 text-muted" style="line-height:1.7">Other applications use the Python connector framework, and IamLogic builds custom connectors as a service. A SCIM connector reaches 300+ SaaS applications. See <a class="text-link" href="../../integrations/">Integrations</a>.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Applications without APIs</h3><p class="mt-2 text-muted" style="line-height:1.7">IGA raises a ticket in ServiceNow or Zoho Desk for each access change and tracks the ticket through to completion. IGA does not verify the change in the application itself. Other ticketing systems can be used through a custom connector.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Leavers and movers</h3><p class="mt-2 text-muted" style="line-height:1.7">HR data syncs on a schedule, and changes apply when the sync runs. The action for a leaver (disable, deprovision or delete) is set for each application.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Working with Access Manager</h3><p class="mt-2 text-muted" style="line-height:1.7">Changes sent from IGA to Access Manager apply at the user's next sign-in. Open sessions are not ended. Reports show orphaned and dormant accounts.</p></div>
         </div>
       </div>
     </section>

@@ -102,6 +102,38 @@
         "@type": "Answer",
         "text": "Initial rollout can be completed in weeks; full coverage depends on application count, integrations and onboarding requirements."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What is role mining?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Role mining finds patterns in existing access and proposes roles from them. The proposed roles go to approval before they are used."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do access requests and approvals work in IamLogic IGA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Users request applications, roles and entitlements from a catalogue with business-friendly names. A justification is mandatory, the request goes through a configurable multi-level approval with delegation, and every step is recorded in a request-to-grant audit trail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can IamLogic IGA grant temporary access?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A request can be for a period only. After approval the access is granted for that period and removed automatically at expiry."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can managers request access for their team?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Managers can request access on behalf of the members of their team."
+      }
     }
   ]
 }
@@ -339,6 +371,43 @@
       </div>
     </section>
 
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Role-based access control</p>
+          <h2 class="h2">Role-Based Access Control Software with Role Mining</h2>
+          <p class="lead">Role-based access control (RBAC) gives people access through roles instead of one-off grants. IamLogic IGA builds the roles from your real access, and keeps them reviewed.</p>
+        </div>
+        <div class="grid md:cols-3 mt-10">
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Role lifecycle</h3><p class="mt-2 text-muted" style="line-height:1.7">Every role moves through propose, approve, assign and retire. The role owner approves changes to the role.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Business roles</h3><p class="mt-2 text-muted" style="line-height:1.7">A business role is made of technical roles and entitlements, so people request and review access in business terms.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Role mining</h3><p class="mt-2 text-muted" style="line-height:1.7">Role mining finds patterns in existing access and proposes roles. The proposed roles go to approval before they are used.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Birthright roles</h3><p class="mt-2 text-muted" style="line-height:1.7">Access that follows a person's job comes from HR data such as department, location and grade, for example from Zoho People.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Roles in access reviews</h3><p class="mt-2 text-muted" style="line-height:1.7">Roles are included in access certifications, so reviewers see who holds each role.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Next step</h3><p class="mt-2 text-muted" style="line-height:1.7">See <a class="text-link" href="../../solutions/access-reviews-audit/">access reviews</a> or <a class="text-link" href="../../solutions/joiner-mover-leaver-automation/">joiner-mover-leaver automation</a>.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--muted">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Access requests</p>
+          <h2 class="h2">Access Request Management and Entitlement Management</h2>
+          <p class="lead">People ask for access in one place, the right owners approve it, and every step is recorded from request to grant.</p>
+        </div>
+        <div class="grid md:cols-3 mt-10">
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">A catalogue people understand</h3><p class="mt-2 text-muted" style="line-height:1.7">Applications, roles and entitlements are listed with business-friendly names. Entitlements are imported through connectors, each with an owner and a description.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Approvals that fit your organisation</h3><p class="mt-2 text-muted" style="line-height:1.7">Configurable multi-level approval with delegation. Approvers can be application or resource owners, designated approvers or admin groups.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Justification and SLAs</h3><p class="mt-2 text-muted" style="line-height:1.7">A justification is mandatory on every request, and SLA tracking shows requests waiting for approval.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Requests for others</h3><p class="mt-2 text-muted" style="line-height:1.7">Managers can request access for the members of their team.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Time-bound access</h3><p class="mt-2 text-muted" style="line-height:1.7">A request can be for a period only. The just-in-time (JIT) steps are: request for a period, approval chain (resource owner, application owner, default approver), access for that period only, and automatic removal at expiry.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Portal and notifications</h3><p class="mt-2 text-muted" style="line-height:1.7">Approvers work from the web portal and receive email notifications. The request-to-grant audit trail is kept for review.</p></div>
+        </div>
+        <p class="mt-8 text-muted maxw-3xl">Conflicting access is flagged when it is requested and when it is provisioned. See <a class="text-link" href="../../solutions/access-reviews-audit/">segregation of duties</a>.</p>
+      </div>
+    </section>
+
     <!-- COMPLIANCE -->
     <section class="section">
       <div class="container">
@@ -365,7 +434,7 @@
           <h2 class="h2">Identity Governance FAQs</h2>
         </div>
         <div class="mt-10 maxw-3xl">
-          <div class="faq"><details><summary>What drives identity lifecycle events?</summary><p>Authoritative sources can include HRMS platforms, databases, files or APIs through the Python connector framework. External populations can use their own systems of record.</p></details><details><summary>How do you provision apps without APIs?</summary><p>For applications without APIs, IGA can use ticketing workflows such as ServiceNow or Zoho Desk, with completion documented and governed.</p></details><details><summary>Can IGA work independently of Access Manager?</summary><p>Yes. IGA can operate independently. When used with Access Manager, IGA users sign in with Access Manager single sign-on, and IGA manages Access Manager users and groups through a built-in connector.</p></details><details><summary>Does IGA support on-premises deployment?</summary><p>Yes. IGA supports on-premises and cloud deployment, with high availability and disaster recovery.</p></details><details><summary>How long does IGA deployment take?</summary><p>Initial rollout can be completed in weeks; full coverage depends on application count, integrations and onboarding requirements.</p></details>
+          <div class="faq"><details><summary>What drives identity lifecycle events?</summary><p>Authoritative sources can include HRMS platforms, databases, files or APIs through the Python connector framework. External populations can use their own systems of record.</p></details><details><summary>How do you provision apps without APIs?</summary><p>For applications without APIs, IGA can use ticketing workflows such as ServiceNow or Zoho Desk, with completion documented and governed.</p></details><details><summary>Can IGA work independently of Access Manager?</summary><p>Yes. IGA can operate independently. When used with Access Manager, IGA users sign in with Access Manager single sign-on, and IGA manages Access Manager users and groups through a built-in connector.</p></details><details><summary>Does IGA support on-premises deployment?</summary><p>Yes. IGA supports on-premises and cloud deployment, with high availability and disaster recovery.</p></details><details><summary>How long does IGA deployment take?</summary><p>Initial rollout can be completed in weeks; full coverage depends on application count, integrations and onboarding requirements.</p></details><details><summary>What is role mining?</summary><p>Role mining finds patterns in existing access and proposes roles from them. The proposed roles go to approval before they are used.</p></details><details><summary>How do access requests and approvals work in IamLogic IGA?</summary><p>Users request applications, roles and entitlements from a catalogue with business-friendly names. A justification is mandatory, the request goes through a configurable multi-level approval with delegation, and every step is recorded in a request-to-grant audit trail.</p></details><details><summary>Can IamLogic IGA grant temporary access?</summary><p>Yes. A request can be for a period only. After approval the access is granted for that period and removed automatically at expiry.</p></details><details><summary>Can managers request access for their team?</summary><p>Yes. Managers can request access on behalf of the members of their team.</p></details>
           </div>
         </div>
       </div>
@@ -430,7 +499,7 @@
               <p class="mt-4" style="font-size:0.875rem;color:var(--slate-500)">3 min read</p>
             </a>
           </div>
-          <p class="mt-8 text-muted"><a class="text-link" href="../../resources/downloads/">Download the IamLogic IGA solution overview</a></p>
+          <p class="mt-8 text-muted"><a class="text-link" href="../../resources/downloads/">Download the IamLogic IGA solution overview</a> · <a class="text-link" href="../../compare/iga-platform-comparison/">Compare IamLogic IGA with leading IGA platforms</a></p>
         </div>
       </div>
     </section>
