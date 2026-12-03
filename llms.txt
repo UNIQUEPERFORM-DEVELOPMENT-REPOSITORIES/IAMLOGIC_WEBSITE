@@ -25,6 +25,11 @@
 - [Access Manager](https://iamlogic.com/products/access-manager/)
 - [IamLogic IGA](https://iamlogic.com/products/identity-governance/)
 
+## Comparisons
+
+- [IamLogic IGA vs leading IGA platforms](https://iamlogic.com/compare/iga-platform-comparison/)
+- [IamLogic Access Manager vs leading IAM / SSO platforms](https://iamlogic.com/compare/iam-sso-platform-comparison/)
+
 ## Identity Governance and Administration
 
 IamLogic provides Identity Governance & Administration capabilities for governing identities, managing access and supporting identity lifecycle processes.
