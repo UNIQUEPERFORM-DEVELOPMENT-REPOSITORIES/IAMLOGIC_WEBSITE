@@ -3,7 +3,7 @@
    presigned Spaces URL. GET /api/forms/asset?id=<id> -> 302 to the file.
 
    Unlike functions/packages/forms/download (case-study PDFs), this endpoint
-   has no Turnstile check and no Zoho lead capture — these are plain
+   has no Turnstile check and no CRM lead capture — these are plain
    marketing collateral (whitepaper/brochures/deck) meant to be a one-click
    download, not a gated asset. It reuses the same Spaces credentials
    (SPACES_KEY/SPACES_SECRET/SPACES_BUCKET/SPACES_REGION/SPACES_ENDPOINT)

@@ -103,9 +103,12 @@ Contact page.
 
 ## The lead forms (demo / contact / pricing)
 
-The forms validate in the browser but have **no backend** by default — this is a
-static site. To actually receive submissions, set `SITE.leadEndpoint` in
-`assets/main.js` to a webhook URL (e.g. Zoho Flow, Make, n8n, Formspree or
-Web3Forms) that accepts a JSON `POST` of
-`{ name, email, company, phone, interest, message, intent }`. Until then a
-submitted form shows an error prompting the visitor to email directly.
+The forms validate in the browser, then POST JSON
+(`{ name, email, company, phone, interest, message, intent, … }`) to
+`SITE.leadEndpoint` in `assets/main.js` (`/api/forms/lead`). That's a small
+DigitalOcean Functions backend in `functions/` which checks the Turnstile
+bot-check and creates the lead in **IamLogic CRM** (`crm.iamlogic.com/crm`),
+which emails it to the addresses set in the CRM under Settings → Email →
+Website leads. See `CLAUDE.md` → "Lead forms" for the setup (`CRM_LEAD_TOKEN`).
+If the backend or the CRM can't be reached, the form shows an error prompting
+the visitor to email directly.

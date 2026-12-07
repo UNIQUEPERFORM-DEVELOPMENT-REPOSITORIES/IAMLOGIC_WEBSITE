@@ -2,7 +2,7 @@
    Opens an accessible modal for any [data-cs="<id>"] trigger, captures name /
    work email / company (+ Turnstile), POSTs to the serverless download
    endpoint (functions/packages/forms/download — verifies Turnstile, forwards
-   the lead to Zoho, then presigns a short-lived URL to the PDF in private
+   the lead to IamLogic CRM, then presigns a short-lived URL to the PDF in private
    Spaces storage), then reveals that signed URL. The `id` on each STUDIES
    entry must match a key in that function's ASSETS whitelist.
 

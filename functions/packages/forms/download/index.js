@@ -1,30 +1,38 @@
 "use strict";
 /* IamLogic gated case-study download endpoint.
    POST { assetId, name, email, company, consentTs, hp, token }
-   → verify Turnstile + honeypot → forward lead to Zoho → presign a short-lived
-   Spaces URL for the requested asset → { ok:true, url }.
+   → verify Turnstile + honeypot → create the lead in IamLogic CRM → presign a
+   short-lived Spaces URL for the requested asset → { ok:true, url }.
 
-   Its own dedicated Zoho Web-to-Lead form — "Website casestudy PDF download
-   lead capture" (Zoho CRM → Setup → Developer Space → Web Forms) — separate
-   from functions/packages/forms/lead's "Website lead capture" form, so leads
-   from case-study downloads are distinguishable in Zoho from demo/contact/
-   pricing leads. If that form is ever regenerated (fields added/removed),
-   its tokens change — re-copy xnQsjsdp/xmIwtLD from the newly generated
-   embed HTML into ZOHO.hidden below. */
+   The lead goes to the same CRM intake as functions/packages/forms/lead,
+   with intent "case-study-download" and the case study's title, so these
+   leads are told apart in the CRM. Needs the same CRM_LEAD_TOKEN (and
+   optional CRM_LEADS_URL) env as that function. */
 const { S3Client, GetObjectCommand } = require("@aws-sdk/client-s3");
 const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
 
-const ZOHO = {
-  url: "https://crm.zoho.in/crm/WebToLeadForm",
-  hidden: {
-    xnQsjsdp: "97945bc46c5b97e552c8823394f87ad7013cc1d667950336bd5733388e36a27a",
-    xmIwtLD: "1564e3edc6354472de1c39687b1b19dac679e21051b83bea9686edf3c4b26bac520a4363db27259d2d15ff65b358404a",
-    actionType: "TGVhZHM=",
-    returnURL: "null",
-    zc_gad: "",
-    aG9uZXlwb3Q: "" // Zoho's own honeypot field — always posted empty
-  }
-};
+const CRM_LEADS_URL = "https://crm.iamlogic.com/crm/api/public/leads";
+
+// --- Previous Zoho CRM Web-to-Lead integration, kept for reference only (not used: leads now go to IamLogic CRM) ---
+// Its own dedicated Zoho Web-to-Lead form — "Website casestudy PDF download
+// lead capture" (Zoho CRM → Setup → Developer Space → Web Forms) — separate
+// from functions/packages/forms/lead's "Website lead capture" form, so leads
+// from case-study downloads are distinguishable in Zoho from demo/contact/
+// pricing leads. If that form is ever regenerated (fields added/removed),
+// its tokens change — re-copy xnQsjsdp/xmIwtLD from the newly generated
+// embed HTML into ZOHO.hidden below.
+// const ZOHO = {
+//   url: "https://crm.zoho.in/crm/WebToLeadForm",
+//   hidden: {
+//     xnQsjsdp: "97945bc46c5b97e552c8823394f87ad7013cc1d667950336bd5733388e36a27a",
+//     xmIwtLD: "1564e3edc6354472de1c39687b1b19dac679e21051b83bea9686edf3c4b26bac520a4363db27259d2d15ff65b358404a",
+//     actionType: "TGVhZHM=",
+//     returnURL: "null",
+//     zc_gad: "",
+//     aG9uZXlwb3Q: "" // Zoho's own honeypot field — always posted empty
+//   }
+// };
+// --- end of previous Zoho code ---
 
 /* Whitelist — the ONLY files this endpoint will ever sign. assetId → the
    Spaces object key and the display title used in the CRM lead. Upload each
@@ -60,13 +68,29 @@ async function verifyTurnstile(token) {
     return { ok: !!d.success, codes: d["error-codes"] || [] };
   } catch (e) { return { ok: false, codes: ["verify-fetch-failed"] }; }
 }
-async function forwardToZoho(fields) {
-  var body = new URLSearchParams();
-  Object.keys(ZOHO.hidden).forEach(function (k) { body.append(k, ZOHO.hidden[k]); });
-  Object.keys(fields).forEach(function (k) { if (fields[k]) body.append(k, fields[k]); });
-  try { await fetch(ZOHO.url, { method: "POST", body: body }); }
-  catch (e) { /* don't block the download on a CRM hiccup */ }
+async function sendToCrm(lead) {
+  try {
+    if (!process.env.CRM_LEAD_TOKEN) throw new Error("missing CRM_LEAD_TOKEN");
+    var r = await fetch(process.env.CRM_LEADS_URL || CRM_LEADS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + process.env.CRM_LEAD_TOKEN },
+      body: JSON.stringify(lead),
+      signal: AbortSignal.timeout(5000)
+    });
+    if (!r.ok) throw new Error("CRM answered " + r.status);
+  } catch (e) {
+    // Don't block the download on a CRM hiccup; the function log keeps a trace.
+    console.error("download lead not saved: " + (e && e.message));
+  }
 }
+// --- Previous Zoho CRM Web-to-Lead integration, kept for reference only (not used: leads now go to IamLogic CRM) ---
+// async function forwardToZoho(fields) {
+//   var body = new URLSearchParams();
+//   Object.keys(ZOHO.hidden).forEach(function (k) { body.append(k, ZOHO.hidden[k]); });
+//   Object.keys(fields).forEach(function (k) { if (fields[k]) body.append(k, fields[k]); });
+//   try { await fetch(ZOHO.url, { method: "POST", body: body }); }
+//   catch (e) { /* don't block the download on a CRM hiccup */ }
+// }
 async function presign(key) {
   var s3 = new S3Client({
     region: process.env.SPACES_REGION,
@@ -96,14 +120,25 @@ async function main(args) {
   var company = String(args.company || "").trim();
   if (!name || !email || !company) return json(400, { ok: false, error: "missing_fields" });
 
-  await forwardToZoho({
-    "Last Name": name,
-    "Email": email,
-    "Company": company,
-    "Description": "Form: case-study-download\nCase study: " + asset.title +
-      "\nConsent: " + (args.consentTs || new Date().toISOString()),
-    "Lead Source": "Website"
+  var h = args.__ow_headers || {};
+  await sendToCrm({
+    name: name,
+    email: email,
+    company: company,
+    intent: "case-study-download",
+    caseStudy: asset.title,
+    consentTs: String(args.consentTs || new Date().toISOString()),
+    page: String(h.referer || h.referrer || "").slice(0, 500)
   });
+  // --- Previous Zoho CRM Web-to-Lead integration, kept for reference only (not used: leads now go to IamLogic CRM) ---
+  // await forwardToZoho({
+  //   "Last Name": name,
+  //   "Email": email,
+  //   "Company": company,
+  //   "Description": "Form: case-study-download\nCase study: " + asset.title +
+  //     "\nConsent: " + (args.consentTs || new Date().toISOString()),
+  //   "Lead Source": "Website"
+  // });
 
   var url;
   try { url = await presign(asset.key); }

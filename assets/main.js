@@ -35,7 +35,7 @@
     linkedin: "https://www.linkedin.com/company/iamlogic",
     youtube: "https://www.youtube.com/@IamLogicIdentityManagement",
     // Serverless backend (see functions/packages/forms/lead) that verifies
-    // Turnstile and forwards leads to Zoho CRM. Leave "" to disable lead forms.
+    // Turnstile and creates the lead in IamLogic CRM. Leave "" to disable lead forms.
     leadEndpoint: "/api/forms/lead",
     // Gated case-study download (see functions/packages/forms/download) —
     // verifies Turnstile, forwards the lead, and returns a signed URL to the
@@ -774,7 +774,7 @@
      optional message — with placeholders as the visible labels (real labels
      stay for screen readers). It reuses wireLeadForm, so validation,
      Turnstile and the POST to SITE.leadEndpoint behave exactly like the full
-     forms; intent "quick-contact" labels these leads in Zoho. The trigger
+     forms; intent "quick-contact" labels these leads in the CRM. The trigger
      keeps its href to contact/, so without JS (or with a modifier-click) it
      still goes to the full page. Turnstile's script loads on first open. */
   var qc = { box: null, body: null, last: null };

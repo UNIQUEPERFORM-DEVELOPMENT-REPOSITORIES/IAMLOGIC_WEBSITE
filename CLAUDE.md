@@ -224,8 +224,8 @@ Add `data-lead-form` to a `<form>` to wire up client-side validation (see
 name/email/company), with inline errors and focus-on-first-invalid-field.
 Submissions POST JSON (`{ name, email, company, phone, interest, message,
 intent, hp, token, website, itRevenuePercent }`) to `SITE.leadEndpoint` in
-`assets/main.js`; `intent` (`data-intent` on the `<form>`) picks which Zoho
-form the backend forwards to — see below.
+`assets/main.js`; `intent` (`data-intent` on the `<form>`: `demo`, `contact`,
+`quote`, `partner`, `quick-contact`) tells the leads apart in the CRM.
 
 Two deliberate exceptions to this repo's "no backend, self-hosted only" rule
 power this, both scoped narrowly to the lead forms:
@@ -233,23 +233,19 @@ power this, both scoped narrowly to the lead forms:
 - **`functions/`** — a small Node backend (DigitalOcean App Platform
   Functions, `functions/packages/forms/lead/index.js`), deployed as its own
   component alongside the static site. It verifies Cloudflare Turnstile
-  server-side, then forwards the lead to Zoho CRM's Web-to-Lead endpoint so
-  the Zoho form tokens never reach the browser. It does **not** add a build
-  step to the site itself — the HTML/CSS/JS still ships unbuilt.
-  `SITE.leadEndpoint` assumes the functions component is routed at `/api`.
-  Two distinct generated Zoho forms post through this one function, chosen
-  by `intent`:
-  - default (demo/contact/pricing, `ZOHO` in that file) — the "Website lead
-    capture" form; `LEADCF1` (Product interest) via `INTEREST_MAP`.
-  - `intent === "partner"` (`/partners/apply/`, `ZOHO_PARTNER` in that
-    file) — the separate "Website Partner lead capture" form, with its own
-    tokens plus `Website`, `LEADCF2` (% of revenue from selling IT
-    solutions) and `LEADCF3` (partner track) fields — sent as-is, since the
-    `<select>` option text already matches those Zoho picklists verbatim.
-  If either Zoho web form is ever regenerated (fields added/removed), its
-  tokens change — re-copy `xnQsjsdp`/`xmIwtLD` from the newly generated HTML
-  into the matching `ZOHO`/`ZOHO_PARTNER` object, and re-check
-  `INTEREST_MAP`/the partner `<select>` options against their picklists.
+  server-side, then creates the lead in **IamLogic CRM** (a separate app,
+  `https://crm.iamlogic.com/crm`; Zoho CRM is no longer used) by POSTing to
+  its intake address `/crm/api/public/leads` with a shared secret
+  (`CRM_LEAD_TOKEN` on the functions component = `LEAD_INTAKE_TOKEN` in the
+  CRM's `.env`), so the secret never reaches the browser. The page the form
+  was on (the request's Referer) goes along as `page`. If the CRM doesn't
+  accept the lead, the visitor sees the "email us directly" error. The CRM
+  stores it as an unassigned lead (source "Website", tagged with the intent)
+  and emails it to the To/CC lists in the CRM's Settings → Email → Website
+  leads. It does **not** add a build step to the site itself — the
+  HTML/CSS/JS still ships unbuilt. `SITE.leadEndpoint` assumes the functions
+  component is routed at `/api`. Partner applications also send `website`
+  and `itRevenuePercent`; their `interest` select is the partner track.
 - **Cloudflare Turnstile script** (`challenges.cloudflare.com/turnstile/v0/api.js`,
   never in a page's HTML: `main.js` injects it on demand, so it stays out of
   page load (PageSpeed). A `[data-lead-form]` with a `[data-turnstile]` box
@@ -276,15 +272,15 @@ opens an accessible modal for any `[data-cs="<id>"]` trigger (see the
 PDF" callouts on each individual case-study page), captures name/work
 email/company + Turnstile, and POSTs to `functions/packages/forms/download`
 — a second Functions action alongside `forms/lead`. That function verifies
-Turnstile, forwards the lead to its own dedicated Zoho Web-to-Lead form
-("Website casestudy PDF download lead capture" — separate from the lead
-forms' "Website lead capture" form, so downloads are distinguishable in
-Zoho), then presigns a short-lived (2-minute) URL to the requested PDF in a
+Turnstile, creates the lead in IamLogic CRM the same way as `forms/lead`
+(intent `case-study-download`, plus the case study's title and the consent
+time; a CRM hiccup is logged but doesn't block the download), then presigns
+a short-lived (2-minute) URL to the requested PDF in a
 **private DigitalOcean Spaces bucket** (`ASSETS` in that file maps each
 `id` to a Spaces object key and a display title — add a new PDF by adding an
 entry there and uploading the file to Spaces under that exact key; nothing
 else references the file). Requires four more encrypted env vars on the
-functions component beyond `TURNSTILE_SECRET`: `SPACES_KEY`, `SPACES_SECRET`,
+functions component beyond `TURNSTILE_SECRET` and `CRM_LEAD_TOKEN`: `SPACES_KEY`, `SPACES_SECRET`,
 `SPACES_BUCKET`, `SPACES_REGION` (see `functions/project.yml`'s header
 comment). The site itself still ships unbuilt — only the functions component
 gained a dependency (`@aws-sdk/client-s3`, `@aws-sdk/s3-request-presigner`).
@@ -298,7 +294,7 @@ plain GET `<form action="/api/forms/asset">` with a hidden `id` input (a
 form, not a link, so crawlers don't follow and report the redirect), pointing at a third Functions
 action, `forms/asset`: given `?id=`, it looks up the Spaces object key in
 that file's `ASSETS` map and issues an HTTP 302 redirect straight to a
-short-lived (2-minute) presigned URL — no Turnstile check, no Zoho lead.
+short-lived (2-minute) presigned URL — no Turnstile check, no CRM lead.
 It reuses the same Spaces credentials already configured for
 `forms/download` (`SPACES_KEY`/`SPACES_SECRET`/`SPACES_BUCKET`/
 `SPACES_REGION`/`SPACES_ENDPOINT`), so no additional env vars are needed —

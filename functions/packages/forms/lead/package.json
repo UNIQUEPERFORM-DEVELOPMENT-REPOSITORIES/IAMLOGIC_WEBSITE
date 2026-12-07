@@ -1,6 +1,6 @@
 {
   "name": "lead",
   "version": "1.0.0",
-  "description": "IamLogic lead-form endpoint — Turnstile verify + Zoho CRM forward",
+  "description": "IamLogic lead-form endpoint — Turnstile verify + IamLogic CRM lead",
   "main": "index.js"
 }
