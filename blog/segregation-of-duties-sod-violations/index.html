@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Segregation of Duties: Detect and Prevent SoD Violations | IamLogic</title>
+  <title>Segregation of Duties: Detect & Prevent Violations | IamLogic</title>
   <meta name="description" content="How segregation of duties works in practice: what an SoD violation is, how detection finds existing conflicts, and how prevention blocks conflicting requests.">
   <meta name="author" content="Jagadeesh Kumar B">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -18,10 +18,10 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="IamLogic">
   <meta property="og:locale" content="en_IN">
-  <meta property="og:title" content="Segregation of Duties: Detect and Prevent SoD Violations | IamLogic">
+  <meta property="og:title" content="Segregation of Duties: Detect & Prevent Violations | IamLogic">
   <meta property="og:description" content="How segregation of duties works in practice: what an SoD violation is, how detection finds existing conflicts, and how prevention blocks conflicting requests.">
   <meta property="og:url" content="https://iamlogic.com/blog/segregation-of-duties-sod-violations/">
-  <meta property="og:image" content="https://iamlogic.com/assets/blog/segregation-of-duties-sod-violations.png">
+  <meta property="og:image" content="https://iamlogic.com/assets/blog/segregation-of-duties-sod-violations.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="IamLogic — Segregation of duties: how to detect and prevent SoD violations before they become audit findings">
@@ -30,9 +30,9 @@
   <meta property="article:section" content="Identity Governance">
   <meta property="article:author" content="Jagadeesh Kumar B">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Segregation of Duties: Detect and Prevent SoD Violations | IamLogic">
+  <meta name="twitter:title" content="Segregation of Duties: Detect & Prevent Violations | IamLogic">
   <meta name="twitter:description" content="How segregation of duties works in practice: what an SoD violation is, how detection finds existing conflicts, and how prevention blocks conflicting requests.">
-  <meta name="twitter:image" content="https://iamlogic.com/assets/blog/segregation-of-duties-sod-violations.png">
+  <meta name="twitter:image" content="https://iamlogic.com/assets/blog/segregation-of-duties-sod-violations.jpg">
 
   <link rel="preload" href="../../assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/styles.css">
@@ -59,7 +59,7 @@
     },
     {
       "@type": "ImageObject",
-      "url": "https://iamlogic.com/assets/blog/segregation-of-duties-sod-violations.png",
+      "url": "https://iamlogic.com/assets/blog/segregation-of-duties-sod-violations.jpg",
       "width": 1200,
       "height": 630
     }
@@ -109,7 +109,7 @@
   "@type": "WebPage",
   "@id": "https://iamlogic.com/blog/segregation-of-duties-sod-violations/#webpage",
   "url": "https://iamlogic.com/blog/segregation-of-duties-sod-violations/",
-  "name": "Segregation of Duties: Detect and Prevent SoD Violations | IamLogic",
+  "name": "Segregation of Duties: Detect & Prevent Violations | IamLogic",
   "isPartOf": {
     "@id": "https://iamlogic.com/#website"
   },
@@ -190,7 +190,7 @@
       "name": "Can an SoD violation be approved as an exception?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, and in a small organisation some conflicts cannot be avoided. The control is not that exceptions never happen, it is that each one is a recorded decision with an owner, a reason and a date, rather than access nobody ever looked at. A mitigating control, such as a second review of the transactions concerned, usually accompanies the exception."
+        "text": "Yes, and in a small organisation some conflicts cannot be avoided. The control is not that exceptions never happen, it is that each one is a recorded decision showing who approved it and when, rather than access nobody ever looked at. A mitigating control, such as a second review of the transactions concerned, usually accompanies the exception."
       }
     },
     {
@@ -198,7 +198,7 @@
       "name": "How does SoD support RBI, SEBI, IRDAI and ISO 27001 audits?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "These frameworks expect access to be granted on least privilege and reviewed for conflicting responsibilities. ISO/IEC 27001 Annex A control 5.3 addresses segregation of duties directly. An SoD programme supports them by showing the rules that are defined, the conflicts found and resolved, the requests blocked before approval and the exceptions approved with a reason."
+        "text": "These frameworks expect access to be granted on least privilege and reviewed for conflicting responsibilities. ISO/IEC 27001 Annex A control 5.3 addresses segregation of duties directly. An SoD programme supports them by showing the rules that are defined, the conflicts found and resolved, the requests blocked before approval and the exceptions approved and recorded."
       }
     }
   ]
@@ -388,7 +388,7 @@
                   <ul class="dot-list mt-6 no-li-flex">
                     <li><strong>Any-item (the classic matrix)</strong>: one item from each side is enough. Our user is flagged on the two SAP entitlements alone.</li>
                     <li><strong>All-items</strong>: every item on both sides must be held. The same user is not flagged until they also hold the portal account, because without it they cannot push the payment to the bank.</li>
-                  </ul><p>Neither is wrong. Any-item fits a genuine two-entitlement conflict and is what most SoD matrices encode; all-items (illustrated in the diagram above) fits a multi-step path, where the risk exists only once someone can complete every step. Know which model your platform applies before writing a multi-item rule: the same configuration produces very different violation counts under each.</p><p>Two details matter either way. Each violation should name the <strong>specific conflicting items</strong>, not just the policy, so remediation can be automated. And identity source records are not business access: the HR record saying someone exists is not a privilege, so putting the <strong>identity source application</strong> into a policy flags the whole workforce. Source-system access belongs in a rule only where it is a privilege in its own right — editing payroll data in the HR system, say.</p></div></section>
+                  </ul><p>Neither is wrong. Any-item fits a genuine two-entitlement conflict and is what most SoD matrices encode; all-items (illustrated in the diagram above) fits a multi-step path, where the risk exists only once someone can complete every step. Know which model your platform applies before writing a multi-item rule: the same configuration produces very different violation counts under each. IamLogic IGA applies all-items: an identity is in violation only when it holds every item on both sides of a policy, so a classic two-entitlement conflict is set up as one policy per pair.</p><p>Two details matter either way. Each violation should name the <strong>specific conflicting items</strong>, not just the policy, so remediation can be automated. And identity source records are not business access: the HR record saying someone exists is not a privilege, so putting the <strong>identity source application</strong> into a policy flags the whole workforce. Source-system access belongs in a rule only where it is a privilege in its own right — editing payroll data in the HR system, say.</p></div></section>
 
                 <section><h2 id="detection-finding-existing-conflicts">Detection: Finding Conflicts That Already Exist</h2><div class="stack"><p>Detective SoD answers what an auditor asks first: <em>who is in conflict right now?</em> A scan runs a policy across every active identity with an account in a connected application, comparing what they hold against both sets. Three things separate a scan you can rely on from one you cannot:</p>
                   <ul class="dot-list mt-6 no-li-flex">
@@ -398,7 +398,7 @@
                   </ul>
                   <p>Run scans monthly at minimum, always after a reorganisation, bulk role assignment or application onboarding, and once more before an <a href="../../solutions/access-reviews-audit/">access review campaign</a>, so reviewers see conflicts flagged against the access they certify.</p></div></section>
 
-                <section><h2 id="prevention-stopping-conflicts-at-request-time">Prevention: Stopping Conflicts Before Approval</h2><div class="stack"><p>Detection finds conflicts that already exist, meaning somebody already held them for some period. Prevention keeps the list from refilling.</p><p>A preventive control evaluates the same rules <strong>when the access request is raised</strong>, before any approver sees it: take what the person already holds, add the requested item, and test whether that completes both sides of any policy. If it does, the request is rejected with the policy named.</p><p>Checking then rather than at approval matters, because managers rarely know the SoD matrix, let alone the forty other entitlements the requester holds elsewhere. Prevention must cover every route in:</p>
+                <section><h2 id="prevention-stopping-conflicts-at-request-time">Prevention: Stopping Conflicts Before Approval</h2><div class="stack"><p>Detection finds conflicts that already exist, meaning somebody already held them for some period. Prevention keeps the list from refilling.</p><p>A preventive control evaluates the same rules <strong>when the access request is raised</strong>, before any approver sees it: take what the person already holds, add the requested item, and test whether that completes both sides of any policy. If it does, the request is rejected with the policy named.</p><p>Checking at request time rather than at approval matters, because managers rarely know the SoD matrix, let alone the forty other entitlements the requester holds elsewhere. Prevention must cover every route in:</p>
                   <ul class="dot-list mt-6 no-li-flex">
                     <li><strong>Individual requests</strong> for an entitlement, permission, role or account.</li>
                     <li><strong>Role assignments</strong>, checked against everything the role contains.</li>
@@ -427,7 +427,7 @@
                   </div>
                 </section>
 
-                <section><h2 id="remediation-from-violation-to-closed">Remediation: From Violation to Closed</h2><div class="stack"><p>A violation list nobody works through is worse than none: it documents a known problem you did not fix. Every violation should reach one of two outcomes.</p><p><strong>Revoke one side.</strong> The reviewer decides which access the person keeps; the other is removed. Done well this is not a report handed to an administrator: the platform raises the removal itself for the exact item in the violation, provisioned through the connector or a tracked ticket. What matters is that the outcome is visible: a revocation that fails must show as failed and be re-runnable, or the violation closes on paper while the access stays live. Auditors probe that gap specifically.</p><p><strong>Approve a documented exception.</strong> Sometimes the conflict cannot be removed — in a small finance team one person may have to perform both halves. The control is then the record: who approved it, when, for which identity, why, and what compensating control offsets it. Exceptions are normal; undocumented ones are the finding.</p></div></section>
+                <section><h2 id="remediation-from-violation-to-closed">Remediation: From Violation to Closed</h2><div class="stack"><p>A violation list nobody works through is worse than none: it documents a known problem you did not fix. Every violation should reach one of two outcomes.</p><p><strong>Revoke one side.</strong> The reviewer decides which access the person keeps; the other is removed. Done well this is not a report handed to an administrator: the platform raises the removal itself for the exact item in the violation, provisioned through the connector or a tracked ticket. What matters is that the outcome is visible: a removal that fails through a connector must show as failed on the violation and be re-runnable. Where an application has no API, the removal goes out as a ticket, and the change is recorded when the ticket is closed. Auditors probe that gap specifically.</p><p><strong>Approve a documented exception.</strong> Sometimes the conflict cannot be removed — in a small finance team one person may have to perform both halves. The control is then the record: who approved it, when, for which identity, why, and what compensating control offsets it. Exceptions are normal; undocumented ones are the finding.</p></div></section>
 
                 <section><h2 id="audit-evidence">What Auditors Actually Ask For</h2><div class="stack"><p>Auditors rarely ask whether you have an SoD policy. They ask to see it working, and expect four things: <strong>the rule set</strong>, with an owner per policy; <strong>the current conflict position</strong> from a recent scan, with open violations explained; <strong>evidence that the control operates at the point of grant</strong>, meaning requests blocked for creating a conflict; and <strong>the exception register</strong>, with approver, reason and date.</p><p>Two standards name the control directly: <a href="../../compliance/iso-27001/">ISO/IEC 27001:2022</a> as Annex A control 5.3, and NIST SP 800-53 Rev. 5 as control AC-5. Under SOX it is a core IT general control. For Indian regulated entities it sits inside broader access control expectations — <a href="../../compliance/sebi-cscrf/">SEBI's CSCRF</a> expects least-privilege access with periodic review, <a href="../../compliance/irdai-guidelines/">IRDAI's Information and Cyber Security Guidelines (2023)</a> require insurers to implement access management and periodic review of access rights, while <a href="../../compliance/rbi-cybersecurity-framework/">RBI</a> sets its expectations in the directions that apply to each entity type, so check the ones you are actually regulated under rather than assuming a single standard. Our article on <a href="../../blog/identity-governance-audit-evidence-rbi-sebi-irdai/">identity governance audit evidence</a> covers what to prepare.</p></div></section>
 
@@ -438,13 +438,13 @@
                     <li>Define policies spanning <strong>multiple applications</strong>, mixing applications, entitlements, permissions and roles in one rule</li>
                     <li>Scan every identity on demand and on a schedule, clearing violations once the conflict is gone</li>
                     <li>Revoke through connectors with a ticketing fallback, and show the outcome so failures can be re-run</li>
-                    <li>Record approved exceptions with approver, reason and date</li>
+                    <li>Record approved exceptions with who approved them and when</li>
                     <li>Connect to <a href="../../platform/">custom and in-house applications</a> — SoD conflicts cluster in ERP and line-of-business systems, the least standard in the estate</li>
                   </ul>
                   </div>
                 </section>
 
-                <section><h2 id="final-considerations">Final Considerations</h2><div class="stack"><p>Segregation of duties fails quietly. Nobody grants a conflict deliberately; it assembles itself from reasonable decisions and surfaces when an auditor samples the right user. The fix is not a better policy document — it is making the rules executable, running them against everyone regularly, and applying them when access is requested so the list stops refilling.</p><p><a href="../../products/identity-governance/">IamLogic IGA</a> supports both halves from one set of SoD rules. Policies combine applications, entitlements, permissions and roles across connected systems, evaluated two ways: detective scans across every active identity, which record each violation with its specific conflicting items and clear it once resolved; and preventive checks that block conflicting account, entitlement, permission and role access requests before an approver sees them. Revocations are provisioned through connectors or ticketing workflows and flagged if they fail, and approved exceptions are recorded for audit.</p></div></section>
+                <section><h2 id="final-considerations">Final Considerations</h2><div class="stack"><p>Segregation of duties fails quietly. Nobody grants a conflict deliberately; it assembles itself from reasonable decisions and surfaces when an auditor samples the right user. The fix is not a better policy document — it is making the rules executable, running them against everyone regularly, and applying them when access is requested so the list stops refilling.</p><p><a href="../../products/identity-governance/">IamLogic IGA</a> supports both halves from one set of SoD rules. Policies combine applications, entitlements, permissions and roles across connected systems, evaluated two ways: detective scans across every active identity, which record each violation with its specific conflicting items and clear it once resolved; and preventive checks that block conflicting account, entitlement, permission and role access requests before an approver sees them. Revocations go through connectors, where a failed removal shows on the violation and can be re-run, or through a tracked ticket for applications without an API; approved exceptions are recorded with who approved them and when.</p></div></section>
 
               </div>
 
@@ -469,11 +469,11 @@
                   </details>
                   <details name="article-faq">
                     <summary>Can an SoD violation be approved as an exception?</summary>
-                    <p>Yes, and in a small organisation some conflicts cannot be avoided. The control is not that exceptions never happen, it is that each one is a recorded decision with an owner, a reason and a date, rather than access nobody ever looked at. A mitigating control, such as a second review of the transactions concerned, usually accompanies the exception.</p>
+                    <p>Yes, and in a small organisation some conflicts cannot be avoided. The control is not that exceptions never happen, it is that each one is a recorded decision showing who approved it and when, rather than access nobody ever looked at. A mitigating control, such as a second review of the transactions concerned, usually accompanies the exception.</p>
                   </details>
                   <details name="article-faq">
                     <summary>How does SoD support RBI, SEBI, IRDAI and ISO 27001 audits?</summary>
-                    <p>These frameworks expect access to be granted on least privilege and reviewed for conflicting responsibilities. ISO/IEC 27001 Annex A control 5.3 addresses segregation of duties directly. An SoD programme supports them by showing the rules that are defined, the conflicts found and resolved, the requests blocked before approval and the exceptions approved with a reason.</p>
+                    <p>These frameworks expect access to be granted on least privilege and reviewed for conflicting responsibilities. ISO/IEC 27001 Annex A control 5.3 addresses segregation of duties directly. An SoD programme supports them by showing the rules that are defined, the conflicts found and resolved, the requests blocked before approval and the exceptions approved and recorded.</p>
                   </details>
                 </div>
               </section>
@@ -484,6 +484,7 @@
                   <li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final" target="_blank" rel="noopener noreferrer">NIST SP 800-53 Rev. 5 — Security and Privacy Controls (AC-5, Separation of Duties)</a></li>
                   <li><a href="https://www.sebi.gov.in/legal/circulars/aug-2024/cybersecurity-and-cyber-resilience-framework-cscrf-for-sebi-regulated-entities-res-_85964.html" target="_blank" rel="noopener noreferrer">SEBI — Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities</a></li>
                   <li><a href="https://www.isaca.org/resources/isaca-journal/issues/2022/volume-5/a-step-by-step-sod-implementation-guide" target="_blank" rel="noopener noreferrer">ISACA Journal — A Step-by-Step SoD Implementation Guide</a></li>
+                  <li><a href="https://irdai.gov.in/en/document-detail?documentId=3314780" target="_blank" rel="noopener noreferrer">IRDAI — Information and Cyber Security Guidelines, 2023</a></li>
                 </ol>
               </section>
               <aside class="author-box">
