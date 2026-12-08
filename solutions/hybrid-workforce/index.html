@@ -77,6 +77,56 @@
   ]
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://iamlogic.com/solutions/hybrid-workforce/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can policies differ per application for remote users?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — context policies are evaluated per application, so a remote login to email and a remote login to your finance system can require different assurance levels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you add MFA to a VPN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "IamLogic Access Manager adds MFA to VPN sign-in through RADIUS, using the IamLogic RADIUS server. The VPN sends the login to Access Manager, which applies the same MFA methods and context policies as any other application."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does context-aware access check for a remote login?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Access Manager looks at the login's context: location, IP address or network, time and device, plus custom Python policies. The result decides how strongly the user is verified."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does single sign-on work the same at home and in the office?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. SSO behaves the same wherever the user signs in, and context policies decide whether extra verification is needed for that login."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are remote leavers removed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "IamLogic IGA automates the leaver process from the HR system, so a remote employee follows the same process as on-site staff. Changes run when the HR data syncs."
+      }
+    }
+  ]
+}
+  </script>
+
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -98,6 +148,17 @@
           <a class="btn btn--ghost-dark btn--lg" href="../../contact/">Talk to an engineer</a>
         </div>
         <div class="hero__trust"><ul class="trust-bar trust-bar--dark"><li>ISO/IEC 27001 certified</li><li>Made in India</li><li>On-premises · Cloud</li><li>SAML · OIDC · OAuth2 · RADIUS</li><li>24×7 support</li></ul></div>
+      </div>
+    </section>
+
+    <!-- ANSWER -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">The short answer</p>
+          <h2 class="h2">How do you secure hybrid and remote work?</h2>
+          <p class="lead maxw-3xl">Securing hybrid and remote work means verifying each sign-in by its context, not by the office network. IamLogic Access Manager applies MFA and SSO by location, network, time and device, including VPN access through RADIUS, while IGA keeps access reviewed however people work.</p>
+        </div>
       </div>
     </section>
 
@@ -140,7 +201,7 @@
           </div>
           <div>
             <div class="section-heading"><p class="eyebrow">FAQ</p><h2 class="h2">Common questions</h2></div>
-            <div class="faq mt-8"><details><summary>Can policies differ per application for remote users?</summary><p>Yes — context policies are evaluated per application, so a remote login to email and a remote login to your finance system can require different assurance levels.</p></details></div>
+            <div class="faq mt-8"><details><summary>Can policies differ per application for remote users?</summary><p>Yes — context policies are evaluated per application, so a remote login to email and a remote login to your finance system can require different assurance levels.</p></details><details><summary>How do you add MFA to a VPN?</summary><p>IamLogic Access Manager adds MFA to VPN sign-in through RADIUS, using the IamLogic RADIUS server. The VPN sends the login to Access Manager, which applies the same MFA methods and context policies as any other application.</p></details><details><summary>What does context-aware access check for a remote login?</summary><p>Access Manager looks at the login's context: location, IP address or network, time and device, plus custom Python policies. The result decides how strongly the user is verified.</p></details><details><summary>Does single sign-on work the same at home and in the office?</summary><p>Yes. SSO behaves the same wherever the user signs in, and context policies decide whether extra verification is needed for that login.</p></details><details><summary>How are remote leavers removed?</summary><p>IamLogic IGA automates the leaver process from the HR system, so a remote employee follows the same process as on-site staff. Changes run when the HR data syncs.</p></details></div>
           </div>
         </div>
       </div>

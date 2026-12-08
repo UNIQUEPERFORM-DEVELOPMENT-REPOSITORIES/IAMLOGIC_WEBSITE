@@ -211,6 +211,8 @@
       { label: "IamLogic IGA", href: "products/identity-governance/" },
       { label: "Platform", href: "platform/" },
       { label: "Integrations", href: "integrations/" },
+      { label: "Compare IAM / SSO platforms", href: "compare/iam-sso-platform-comparison/" },
+      { label: "Compare IGA platforms", href: "compare/iga-platform-comparison/" },
       { label: "IamLogic Infra Reckoner", href: "reckoner/on-prem/" }
     ]},
     { heading: "Solutions", links: [
