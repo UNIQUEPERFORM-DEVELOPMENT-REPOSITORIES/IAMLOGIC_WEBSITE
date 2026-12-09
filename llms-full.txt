@@ -46,4 +46,4 @@ Page: https://iamlogic.com/products/identity-governance/
 
 ## Tools
 
-- Infra Reckoner sizes an on-premises or cloud deployment: https://iamlogic.com/reckoner/
+- Infra Reckoner sizes an on-premises deployment: https://iamlogic.com/reckoner/on-prem/
