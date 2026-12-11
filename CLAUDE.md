@@ -33,6 +33,8 @@ sitemap.xml, robots.txt           SEO
 favicon.svg                       Brand logomark favicon (modern browsers)
 favicon.ico                       Raster fallback favicon
 apple-touch-icon.png              180×180 iOS home-screen icon
+.publishignore                    Repo files never published (notes, functions/,
+                                  tooling) — see "Deploy"
 .nojekyll                         (keeps GitHub Pages from processing the site)
 
 assets/
@@ -355,12 +357,27 @@ review" pending counsel sign-off).
 
 ## Deploy
 
-Upload the whole folder to any static host (GitHub Pages, Netlify, Cloudflare
-Pages, S3, nginx). Nothing to build, and no per-host base config — paths are
-relative (see above). Currently deployed to GitHub Pages at
-`https://uniqueperform-development-repositories.github.io/IAMLOGIC_WEBSITE/`
-(temporary; production will move to a real domain at the root, on DigitalOcean
-App Platform — see `robots.txt`).
+Upload the folder to any static host (GitHub Pages, Netlify, Cloudflare
+Pages, S3, nginx) **minus the paths in `.publishignore`**. Nothing to build,
+and no per-host base config — paths are relative (see above).
+
+**Never publish repo internals.** Developer notes (`CLAUDE.md`, `AGENTS.md`,
+`README.md`, `reckoner/DEVELOPERS.md`), the form backend's source
+(`functions/`), tooling (`reckoner/tools/`, `.github/`) and `.gitignore` are
+listed in `.publishignore`, and both deploys delete them before publishing:
+staging in `.github/workflows/staging.yml`, production through the
+DigitalOcean static-site component's build command (the same one-liner:
+`tr -d '\r' < .publishignore | grep -Ev '^[[:space:]]*(#|$)' | xargs rm -rf --`).
+Add any new internal file or folder to `.publishignore` — not to the two
+deploy configs. After a change, check that the listed paths return 404 on
+both sites. Never put a secret value in the repo (it is public on GitHub):
+secrets are runtime env vars on the Functions component.
+
+Staging is GitHub Pages at
+`https://uniqueperform-development-repositories.github.io/IAMLOGIC_WEBSITE/`,
+published from the `seo_development` branch. Production is `https://iamlogic.com`
+on DigitalOcean App Platform (app `iamlogic-website-2026`, static-site
+component built from `main`).
 
 `functions/` deploys separately as a Functions component in the same
 DigitalOcean App Platform app, routed at `/api` (Create/Edit App → Add

@@ -31,11 +31,12 @@ const CRM_LEADS_URL = "https://crm.iamlogic.com/crm/api/public/leads";
 // Web-to-Lead identifies which form is posting, not a secret credential.
 // Regenerating either form in Zoho (e.g. to add/remove fields) changes its
 // xnQsjsdp/xmIwtLD; re-copy them here if that happens.
+// Zoho form IDs removed from the code; if Zoho CRM comes back it syncs through IamLogic CRM, and the IDs are supplied then.
 // const ZOHO = {
 //   url: "https://crm.zoho.in/crm/WebToLeadForm",
 //   hidden: {
-//     xnQsjsdp: "ec19b1c9b14402c67a189547e94aca0a02f1448b344ed9d32e54797b5096adec",
-//     xmIwtLD: "95209f017f469b71e579c1d5a165394776dbb21c2a7a6e057bb1de7099f32817b11deca7cea43c4cfd3fdabdf9803f66",
+//     xnQsjsdp: "<ZOHO_CONTACT_FORM_XNQSJSDP>",
+//     xmIwtLD: "<ZOHO_CONTACT_FORM_XMIWTLD>",
 //     actionType: "TGVhZHM=",
 //     returnURL: "null",
 //     zc_gad: "",
@@ -45,8 +46,8 @@ const CRM_LEADS_URL = "https://crm.iamlogic.com/crm/api/public/leads";
 // const ZOHO_PARTNER = {
 //   url: "https://crm.zoho.in/crm/WebToLeadForm",
 //   hidden: {
-//     xnQsjsdp: "ed9efe8c2a74ac15f41d86b6701a368e5d8b9187ce2acfa7b43456d986fb6f69",
-//     xmIwtLD: "36234cfedcd6cb70bf1e18422b7680fc91d0923f430cf452bd9cd5c601bd21501114a5f0f54c6a2b72ac26936bda065d",
+//     xnQsjsdp: "<ZOHO_PARTNER_FORM_XNQSJSDP>",
+//     xmIwtLD: "<ZOHO_PARTNER_FORM_XMIWTLD>",
 //     actionType: "TGVhZHM=",
 //     returnURL: "null",
 //     zc_gad: "",

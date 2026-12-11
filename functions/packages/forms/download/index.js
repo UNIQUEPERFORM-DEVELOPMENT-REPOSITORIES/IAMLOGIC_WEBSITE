@@ -21,11 +21,12 @@ const CRM_LEADS_URL = "https://crm.iamlogic.com/crm/api/public/leads";
 // pricing leads. If that form is ever regenerated (fields added/removed),
 // its tokens change — re-copy xnQsjsdp/xmIwtLD from the newly generated
 // embed HTML into ZOHO.hidden below.
+// Zoho form IDs removed from the code; if Zoho CRM comes back it syncs through IamLogic CRM, and the IDs are supplied then.
 // const ZOHO = {
 //   url: "https://crm.zoho.in/crm/WebToLeadForm",
 //   hidden: {
-//     xnQsjsdp: "97945bc46c5b97e552c8823394f87ad7013cc1d667950336bd5733388e36a27a",
-//     xmIwtLD: "1564e3edc6354472de1c39687b1b19dac679e21051b83bea9686edf3c4b26bac520a4363db27259d2d15ff65b358404a",
+//     xnQsjsdp: "<ZOHO_CASE_STUDY_FORM_XNQSJSDP>",
+//     xmIwtLD: "<ZOHO_CASE_STUDY_FORM_XMIWTLD>",
 //     actionType: "TGVhZHM=",
 //     returnURL: "null",
 //     zc_gad: "",

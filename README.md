@@ -35,8 +35,11 @@ header/footer links resolve correctly from any depth — no base config anywhere
 
 ## Deploy
 
-Upload the whole folder to any static host (GitHub Pages, Netlify, Cloudflare
-Pages, S3, nginx…). There is nothing to build. `.nojekyll` is included for
+Upload the folder to any static host (GitHub Pages, Netlify, Cloudflare
+Pages, S3, nginx…), leaving out the paths listed in `.publishignore`
+(developer notes, the form backend's source, tooling — both the staging and
+production deploys delete them first; see CLAUDE.md → Deploy). There is
+nothing to build. `.nojekyll` is included for
 GitHub Pages. Because paths are relative, no per-host base configuration is
 needed. (`sitemap.xml` / `robots.txt` still contain absolute URLs — point those
 at the final production domain when it's decided.)

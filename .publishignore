@@ -1,0 +1,13 @@
+# Repo files that are never published: developer notes, the form backend's source, tooling.
+# Staging (.github/workflows/staging.yml) and production (the DigitalOcean App Platform
+# static-site build command) both delete every path listed here before publishing.
+# One path per line, relative to the repo root. Add new internal files here.
+.publishignore
+.gitignore
+.github
+CLAUDE.md
+AGENTS.md
+README.md
+functions
+reckoner/DEVELOPERS.md
+reckoner/tools

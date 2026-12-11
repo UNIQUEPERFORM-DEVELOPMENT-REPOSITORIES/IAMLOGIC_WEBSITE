@@ -22,6 +22,8 @@ jobs:
         run: |
           echo "User-agent: *" > robots.txt
           echo "Disallow: /" >> robots.txt
+      - name: Leave internal files out (listed in .publishignore)
+        run: tr -d '\r' < .publishignore | grep -Ev '^[[:space:]]*(#|$)' | xargs rm -rf --
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
