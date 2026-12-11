@@ -1,0 +1,49 @@
+# IamLogic: product facts
+
+> Facts about IamLogic and its two products, for AI assistants and search engines. Each statement matches the pages on https://iamlogic.com/. For anything not listed here, see the linked pages or contact IamLogic.
+
+## Company
+
+- IamLogic is an enterprise identity security software company founded in 2021, headquartered in Bengaluru, India.
+- It makes two products: IamLogic Access Manager (identity and access management) and IamLogic IGA (identity governance and administration).
+- IamLogic holds ISO/IEC 27001 certification for its own information security management system.
+- Support is 24x7 from Bengaluru, from the engineers who build the product, remotely or on site.
+- Sectors served: banking and financial services, government and PSU, NBFC and fintech, insurance, healthcare and pharma, manufacturing, IT/ITeS.
+- Its controls support DPDP, RBI, SEBI and IRDAI requirements.
+- Pricing is on request: https://iamlogic.com/contact/
+
+## IamLogic Access Manager
+
+Page: https://iamlogic.com/products/access-manager/
+
+- Access Manager provides single sign-on (SSO), multi-factor authentication (MFA) and context-aware access policies for workforce users (employees and contractors).
+- Standards: SAML 2.0, OpenID Connect (OIDC), OAuth 2.0 and RADIUS.
+- Directories: Active Directory, LDAP, Entra ID, or its own user store.
+- MFA methods: WebAuthn/FIDO2 (biometrics and hardware keys), push notifications to the IamLogic authenticator app, TOTP codes (for example Google Authenticator), SMS OTP and email OTP.
+- MFA rules can depend on the application, role and context: location, IP or network, time and device.
+- It protects SAML and OIDC applications, VPNs and network devices through RADIUS, legacy web applications through a browser extension, and Kerberos applications.
+- Deployment: on-premises or in the cloud, the same product on each, with high availability and disaster recovery.
+- It can run air-gapped. Users then sign in with factors that work without internet (TOTP, FIDO2 keys). Push notifications need outbound internet access.
+- Comparison page: https://iamlogic.com/compare/iam-sso-platform-comparison/
+- Zero Trust access: https://iamlogic.com/solutions/zero-trust-access/
+- Legacy applications and Kerberos MFA: https://iamlogic.com/solutions/legacy-application-sso/
+
+## IamLogic IGA
+
+Page: https://iamlogic.com/products/identity-governance/
+
+- IamLogic IGA covers the identity lifecycle (joiner, mover, leaver), access requests and approvals, access certification (reviews), role management with role mining, segregation of duties (SoD) and provisioning.
+- Deployment: on-premises, or in a private or public cloud.
+- Provisioning uses connectors. Built-in connectors include Active Directory, Microsoft 365, Entra ID, Google Workspace, Atlassian, AWS IAM, AWS IAM Identity Center, Google Cloud Platform, Salesforce, ServiceNow, Zoho People, Zoho Sprints, GitHub, GitBook, generic databases, CSV and IamLogic Access Manager.
+- Other applications connect through SCIM 2.0 or custom connectors.
+- Applications without an API are handled through tickets in ServiceNow or Zoho Desk (or another ticketing system through a custom connector), tracked until closed.
+- Access reviews record decisions. When a reviewer revokes access, IGA removes it through the connector and records the date and time.
+- Access requests support multi-level approval, delegation, mandatory justification, SLA tracking and a request-to-grant audit trail. Time-bound (just-in-time) access is removed automatically at expiry.
+- SoD rules apply to entitlements and roles, are checked at request and at provisioning, and existing access is scanned on a schedule and on demand.
+- Comparison page: https://iamlogic.com/compare/iga-platform-comparison/
+- Joiner-mover-leaver automation: https://iamlogic.com/solutions/joiner-mover-leaver-automation/
+- Access reviews and audit readiness: https://iamlogic.com/solutions/access-reviews-audit/
+
+## Tools
+
+- Infra Reckoner sizes an on-premises deployment: https://iamlogic.com/reckoner/on-prem/

@@ -104,7 +104,7 @@
       "name": "How are SoD exceptions handled?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "An exception needs an approval, a documented risk acceptance and an expiry date, and it is recorded in the audit trail and in the access review reports."
+        "text": "An exception is approved on the violation itself, with who approved it and when, and it is recorded in the audit trail and in the access review reports."
       }
     },
     {
@@ -142,6 +142,17 @@
       </div>
     </section>
 
+    <!-- ANSWER -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">The short answer</p>
+          <h2 class="h2">What is an access review (access certification)?</h2>
+          <p class="lead maxw-3xl">An access review is a periodic check that each person&rsquo;s access is still needed. Reviewers approve or revoke it, and the decision is recorded. IamLogic IGA runs these campaigns, removes revoked access through the connector, and keeps the date, time and decision as audit evidence.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container">
         <div class="section-heading"><p class="eyebrow">The challenges</p><h2 class="h2">What we hear from teams like yours</h2></div>
@@ -171,6 +182,50 @@
       </div>
     </section>
 
+    <!-- COMPARISON -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Manual vs automated</p>
+          <h2 class="h2">Manual vs automated access reviews</h2>
+          <p class="lead maxw-3xl">Spreadsheet reviews and an IGA campaign differ most in what happens after the reviewer decides.</p>
+        </div>
+        <div class="table-wrap mt-10">
+          <table class="control-table">
+            <thead>
+              <tr>
+                <th style="width:22%">Step</th>
+                <th>Manual (spreadsheets and email)</th>
+                <th>Automated (IamLogic IGA)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Preparing the review</td>
+                <td>Access is exported from each application and merged by hand.</td>
+                <td>Campaigns are scoped by application, department, role or risk level.</td>
+              </tr>
+              <tr>
+                <td>Reviewer context</td>
+                <td>Reviewers see raw entitlement names, so many approve everything.</td>
+                <td>Reviewers see entitlement descriptions and last-used context.</td>
+              </tr>
+              <tr>
+                <td>Acting on a revoke</td>
+                <td>A &ldquo;revoke&rdquo; in the sheet does not remove access in the application.</td>
+                <td>IGA removes the access through the connector and records the date and time. Without an API, it raises a ticket and tracks it until closed.</td>
+              </tr>
+              <tr>
+                <td>Audit evidence</td>
+                <td>Emails and edited spreadsheets that auditors find hard to trust.</td>
+                <td>Sign-off trails and access review reports that support audits.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container">
         <div class="two-col">
@@ -180,7 +235,7 @@
           </div>
           <div>
             <div class="section-heading"><p class="eyebrow">FAQ</p><h2 class="h2">Common questions</h2></div>
-            <div class="faq mt-8"><details><summary>How often should we run certifications?</summary><p>Most regulated customers run quarterly campaigns on high-risk systems and half-yearly on the rest. Campaign templates make the cadence a scheduling decision, not a project. Read more on <a class="text-link" href="../../blog/access-certification-rubber-stamping/">why access reviews get rubber-stamped</a>, and on <a class="text-link" href="../../blog/control-breach-detection/">catching access changes made between reviews</a>.</p></details><details><summary>What is segregation of duties (SoD)?</summary><p>Segregation of duties means no single person holds a combination of access that could be misused, such as raising and approving the same payment. SoD rules define the combinations that conflict.</p></details><details><summary>When does IamLogic IGA check for SoD conflicts?</summary><p>At the time access is requested, at the time it is provisioned, and on existing access through scheduled and on-demand scans. Conflicts are shown on the access review line item.</p></details><details><summary>How are SoD exceptions handled?</summary><p>An exception needs an approval, a documented risk acceptance and an expiry date, and it is recorded in the audit trail and in the access review reports.</p></details><details><summary>Does IamLogic IGA come with ready-made SoD rules?</summary><p>No. SoD rules are defined for each customer at implementation, based on that organisation's own policies.</p></details></div>
+            <div class="faq mt-8"><details><summary>How often should we run certifications?</summary><p>Most regulated customers run quarterly campaigns on high-risk systems and half-yearly on the rest. Campaign templates make the cadence a scheduling decision, not a project. Read more on <a class="text-link" href="../../blog/access-certification-rubber-stamping/">why access reviews get rubber-stamped</a>, and on <a class="text-link" href="../../blog/control-breach-detection/">catching access changes made between reviews</a>.</p></details><details><summary>What is segregation of duties (SoD)?</summary><p>Segregation of duties means no single person holds a combination of access that could be misused, such as raising and approving the same payment. SoD rules define the combinations that conflict.</p></details><details><summary>When does IamLogic IGA check for SoD conflicts?</summary><p>At the time access is requested, at the time it is provisioned, and on existing access through scheduled and on-demand scans. Conflicts are shown on the access review line item.</p></details><details><summary>How are SoD exceptions handled?</summary><p>An exception is approved on the violation itself, with who approved it and when, and it is recorded in the audit trail and in the access review reports.</p></details><details><summary>Does IamLogic IGA come with ready-made SoD rules?</summary><p>No. SoD rules are defined for each customer at implementation, based on that organisation's own policies.</p></details></div>
           </div>
         </div>
       </div>
@@ -195,11 +250,11 @@
         </div>
         <div class="grid md:cols-3 mt-10">
           <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Rules on entitlements and roles</h3><p class="mt-2 text-muted" style="line-height:1.7">Define SoD rules on individual entitlements and on roles. Rules are defined with you at implementation, based on your own policies.</p></div>
-          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Checked at request and provisioning</h3><p class="mt-2 text-muted" style="line-height:1.7">A conflict is flagged when access is requested and again when it is provisioned.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Checked at request and provisioning</h3><p class="mt-2 text-muted" style="line-height:1.7">A conflicting request is blocked when access is requested and again when it is provisioned.</p></div>
           <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Existing access scanned</h3><p class="mt-2 text-muted" style="line-height:1.7">Existing access is scanned on a schedule and on demand, and conflicts appear on the access review line item for the reviewer.</p></div>
-          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Documented exceptions</h3><p class="mt-2 text-muted" style="line-height:1.7">An exception needs an approval, a documented risk acceptance and an expiry date.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Documented exceptions</h3><p class="mt-2 text-muted" style="line-height:1.7">An exception is approved on the violation, which records who approved it and when.</p></div>
           <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Audit trail</h3><p class="mt-2 text-muted" style="line-height:1.7">Exceptions and decisions are recorded in the audit trail and appear in the access review reports.</p></div>
-          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Related</h3><p class="mt-2 text-muted" style="line-height:1.7">Read about <a class="text-link" href="../../products/identity-governance/">role management and access requests</a> in IamLogic IGA.</p></div>
+          <div class="card" style="padding:1.75rem"><h3 class="h3" style="font-size:1.125rem">Related</h3><p class="mt-2 text-muted" style="line-height:1.7">Read about <a class="text-link" href="../../products/identity-governance/">role management and access requests</a> in IamLogic IGA, and <a class="text-link" href="../../blog/segregation-of-duties-sod-violations/">how to detect and prevent SoD violations</a>.</p></div>
         </div>
       </div>
     </section>

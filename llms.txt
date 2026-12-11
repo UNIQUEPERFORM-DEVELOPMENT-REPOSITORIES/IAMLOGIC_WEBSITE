@@ -20,6 +20,10 @@
 - [Contact IamLogic](https://iamlogic.com/contact/)
 - [IamLogic Blog](https://iamlogic.com/blog/)
 
+## Product facts
+
+- [IamLogic product facts (full)](https://iamlogic.com/llms-full.txt)
+
 ## Products
 
 - [Access Manager](https://iamlogic.com/products/access-manager/)
