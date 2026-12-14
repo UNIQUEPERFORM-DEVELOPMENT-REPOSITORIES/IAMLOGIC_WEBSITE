@@ -65,8 +65,11 @@ reckoner/           Infra Reckoner — the sizing / cost estimator. A COMPILED
 
 Everything above applies to the hand-written marketing site. `reckoner/` is the
 one exception: it is the **built output** of a Vite/React app whose source is
-**not in this repo**, served at `reckoner/`, `reckoner/cloud/` and
-`reckoner/on-prem/` (three byte-identical copies of each asset).
+**not in this repo**, served at `reckoner/cloud/` and `reckoner/on-prem/`
+(two byte-identical copies of each asset). `reckoner/` itself is retired:
+its `index.html` is a copy of `404.html` (paths one level deeper — keep it in
+sync), and its `sw.js` is a self-destructing worker that must stay published
+(never delete, 404 or redirect it — see `reckoner/DEVELOPERS.md` §2).
 
 Two things bite people, both covered in **`reckoner/DEVELOPERS.md`**:
 

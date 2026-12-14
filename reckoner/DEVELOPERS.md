@@ -8,13 +8,14 @@ The reckoner is the sizing/cost estimator served at:
 
 | Path | Delivery mode |
 |---|---|
-| `reckoner/` | chooser — visitor picks cloud or on-premise |
+| `reckoner/` | **retired** — shows the site's not-found page; plus a self-destructing `sw.js` (see §2) |
 | `reckoner/cloud/` | cloud (DigitalOcean), prices shown |
 | `reckoner/on-prem/` | on-premise, hardware spec only, no prices |
 
-All three are the *same* compiled app; the delivery mode is read from the URL
+Both are the *same* compiled app; the delivery mode is read from the URL
 path (`/cloud`, `/on-prem`), and `?delivery=cloud|on-prem` overrides it. The
-three copies of each asset must stay byte-identical.
+two copies of each asset must stay byte-identical. (The app still has a
+chooser view for any other path; nothing serves it any more.)
 
 ---
 
@@ -41,7 +42,7 @@ node reckoner/tools/reckoner-patches.js --apply    # re-apply everything missing
 # 3. re-stamp the service worker (see section 2 — not optional)
 node reckoner/tools/sw-revisions.js --apply
 
-# 4. check in a browser at all three paths
+# 4. check in a browser at both paths
 python3 -m http.server 4599
 ```
 
@@ -77,6 +78,29 @@ node reckoner/tools/sw-revisions.js --apply    # fix it
 Run it after **any** edit under `reckoner/`, before committing. `origin/main`
 at `b3b829f` shipped with 5–6 stale revisions per deployment, `index.html`
 among them, so those changes never reached returning visitors.
+
+### The retired root worker — `reckoner/sw.js`
+
+Until Dec 2026 a third copy lived at `reckoner/` itself. Its Workbox worker was
+registered with scope `/reckoner/`, which **contains** `/reckoner/on-prem/` and
+`/reckoner/cloud/`, and its `NavigationRoute` had no denylist — so a visitor who
+opened `/reckoner/` first got the root's cached `index.html` on the on-prem and
+cloud pages too: the wrong calculator, and its `../assets/main.js` resolved one
+folder too shallow, so the site header, footer and menu never loaded.
+
+That copy is gone. `reckoner/index.html` is now a copy of the site's
+`404.html` with paths one level deeper (the host's own 404 page is unstyled at
+this depth), so `/reckoner/` shows the branded not-found page — served with
+status 200 and `noindex`, since a file exists there. `reckoner/sw.js` is a small
+hand-written self-destruct worker:
+browsers re-fetch it on every visit inside the old scope, and it deletes the
+old precache, unregisters itself and reloads the tab. **Keep it published —
+never delete, 404 or redirect `/reckoner/sw.js`** — or returning visitors keep
+the old worker and its cached calculator at `/reckoner/`. If `404.html`
+changes, update `reckoner/index.html` to match. It is not a Workbox
+worker, so `sw-revisions.js` skips it. If a rebuild ever restores a root copy,
+don't put its `sw.js` back: give the build a scope that doesn't cover the
+subfolders, or a `denylist`.
 
 The hashes are taken over each file as git stores it (LF line endings), which
 is also what production serves. A Windows clone with `core.autocrlf=true`
@@ -381,9 +405,9 @@ node reckoner/tools/sw-revisions.js            # all revisions current?
 node --check reckoner/cloud/assets/index-noL58BdD.js   # bundle still parses
 ```
 
-- The three copies of every asset must be byte-identical.
-- Load `/reckoner/`, `/reckoner/cloud/` and `/reckoner/on-prem/` and check the
-  console is clean.
+- The two copies of every asset must be byte-identical.
+- Load `/reckoner/cloud/` and `/reckoner/on-prem/` and check the console is
+  clean; `/reckoner/` should show the not-found page.
 - Export an Excel report and confirm the "Recommended configuration" matches
   the priced line items — they are produced by different code paths and have
   drifted apart before.

@@ -21,7 +21,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const ROOT = path.resolve(__dirname, '..');
-const DIRS = ['', 'cloud', 'on-prem'];
+const DIRS = ['cloud', 'on-prem']; // the root copy is retired; reckoner/sw.js is a self-destruct worker
 const APPLY = process.argv.includes('--apply');
 const ENTRY = /\{url:"([^"]+)",revision:(null|"[0-9a-f]{32}")\}/g;
 
