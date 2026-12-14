@@ -5,10 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>On-Premises IAM Server Sizing Calculator | IamLogic</title>
   <meta name="description" content="Find the servers an on-premises IamLogic Access Manager or IGA deployment needs, from measured load-test capacity. Download the report as XLSX, DOCX or PDF.">
+  <link rel="canonical" href="https://iamlogic.com/reckoner/on-prem/">
   <link rel="icon" href="./favicon.ico" sizes="32x32">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="theme-color" content="#3a2a85">
+
+  <!-- Open Graph / X — share cards for this page -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IamLogic">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="On-Premises IAM Server Sizing Calculator | IamLogic">
+  <meta property="og:description" content="Find the servers an on-premises IamLogic Access Manager or IGA deployment needs, from measured load-test capacity. Download the report as XLSX, DOCX or PDF.">
+  <meta property="og:url" content="https://iamlogic.com/reckoner/on-prem/">
+  <meta property="og:image" content="https://iamlogic.com/assets/og/reckoner-on-prem.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IamLogic — On-Premises IAM Server Sizing Calculator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="On-Premises IAM Server Sizing Calculator | IamLogic">
+  <meta name="twitter:description" content="Find the servers an on-premises IamLogic Access Manager or IGA deployment needs, from measured load-test capacity. Download the report as XLSX, DOCX or PDF.">
+  <meta name="twitter:image" content="https://iamlogic.com/assets/og/reckoner-on-prem.png">
+  <meta name="twitter:image:alt" content="IamLogic — On-Premises IAM Server Sizing Calculator">
+
   <link rel="preload" href="./assets/source-sans-3-latin-DJS56XP8.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../../assets/main.js" defer></script>
   <!--
@@ -33,6 +52,13 @@
     }
     #root { display: flex; flex-direction: column; flex: 1 0 auto; min-height: 100vh; }
     .skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; }
+    /* Static H1 inside #root (see <body>): in the HTML for crawlers that do not
+       run JavaScript, hidden visually, and replaced by the app's own identical
+       hero H1 the moment React mounts. */
+    .rk-static-h1 {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
   </style>
   <script type="module" crossorigin src="./assets/index-noL58BdD.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/export-Bc2X2ymg.js">
@@ -90,7 +116,7 @@
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip-link" href="#main">Skip to main content</a>
   <header id="site-header"></header>
-  <div id="root"></div>
+  <div id="root"><h1 class="rk-static-h1">On-Premises IAM Server Sizing Calculator</h1></div>
   <footer id="site-footer"></footer>
 </body>
 </html>

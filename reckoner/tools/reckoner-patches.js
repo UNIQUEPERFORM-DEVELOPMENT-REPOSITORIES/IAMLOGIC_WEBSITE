@@ -315,7 +315,7 @@ exports.INDEX = [
   // component). The root chooser, with nothing locked, gets the generic one.
   ['hero H1 follows the delivery mode locked by the URL',
     'o.jsx("h1",{className:"h1 on-dark maxw-3xl text-balance",children:"Size your IamLogic deployment on measured capacity, not guesswork."})',
-    'o.jsx("h1",{className:"h1 on-dark maxw-3xl text-balance",children:n==="cloud"?"Size and Price Your IamLogic Cloud Deployment":n==="on-prem"?"Size Your On-Premises IamLogic Deployment":"Size Your IamLogic Deployment"})'],
+    'o.jsx("h1",{className:"h1 on-dark maxw-3xl text-balance",children:n==="cloud"?"Size and Price Your IamLogic Cloud Deployment":n==="on-prem"?"On-Premises IAM Server Sizing Calculator":"Size Your IamLogic Deployment"})'],
 ];
 
 exports.MODEL = [
