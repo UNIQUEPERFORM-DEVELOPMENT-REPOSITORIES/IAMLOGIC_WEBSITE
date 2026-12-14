@@ -3,41 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>IAM Deployment Sizing Calculator | IamLogic Infra Reckoner</title>
-  <meta name="description" content="Size an IamLogic Access Manager or IGA deployment from measured load-test capacity. Choose cloud on DigitalOcean, with prices, or on-premises hardware.">
-  <link rel="icon" href="./favicon.ico" sizes="32x32">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <!-- The main Infra Reckoner is retired (Dec 2026): /reckoner/ shows the site's
+       not-found page. This is a copy of /404.html with paths one level deeper
+       (the host's own 404.html is unstyled at this depth). Only
+       /reckoner/on-prem/ and /reckoner/cloud/ remain. Keep reckoner/sw.js next
+       to it: it removes the old main calculator from returning visitors'
+       browsers (see the comment in that file). -->
+  
+  <title>Page not found | IamLogic</title>
+  <meta name="description" content="The page you were looking for could not be found.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <meta name="theme-color" content="#3a2a85">
-  <link rel="preload" href="./assets/source-sans-3-latin-DJS56XP8.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
   <script src="../assets/main.js" defer></script>
-  <!--
-    Critical inline styles. The main stylesheet is imported from main.tsx, so in
-    development Vite injects it via JavaScript and there is a window before it
-    lands. Anything rendered in that window appears unstyled — which is what made
-    the skip link flash as visible text above an empty page on every refresh.
-    These few rules make the pre-mount page indistinguishable from the mounted
-    one; keep them in sync with the matching declarations in styles.css.
-  -->
-  <style>
-    html { background: #fff; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      color: #1c1a2e;
-      font-family: "Source Sans 3", ui-sans-serif, system-ui, -apple-system,
-        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.5;
-    }
-    #root { display: flex; flex-direction: column; flex: 1 0 auto; min-height: 100vh; }
-    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; }
-  </style>
-  <script type="module" crossorigin src="./assets/index-noL58BdD.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/export-Bc2X2ymg.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-C_lt-0Jh.css">
-<link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
+</head>
 <body>
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T5LC3HBB"
@@ -45,7 +28,22 @@
   <!-- End Google Tag Manager (noscript) -->
   <a class="skip-link" href="#main">Skip to main content</a>
   <header id="site-header"></header>
-  <div id="root"></div>
+
+  <main id="main">
+    <section class="band-dark section section--center" style="display:flex;align-items:center;min-height:70vh">
+      <div class="container">
+        <p class="eyebrow eyebrow--dark">Error 404</p>
+        <p aria-hidden="true" style="font-size:clamp(5rem,20vw,11rem);font-weight:800;line-height:1;letter-spacing:-0.04em;margin:0.25rem 0 0;background:linear-gradient(180deg,#fff,var(--indigo-300));-webkit-background-clip:text;background-clip:text;color:transparent">404</p>
+        <h1 class="h1" style="color:#fff;margin-top:0.5rem">Access denied — page not found</h1>
+        <p class="lead" style="max-width:38rem;margin-inline:auto;color:rgba(224,220,245,0.85)">In our defence, denying access to things that shouldn't be reached is literally the product. This page, however, simply doesn't exist.</p>
+        <div class="mt-8" style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center">
+          <a class="btn btn--on-dark btn--lg" href="../">Back to home <i data-icon="arrow-right"></i></a>
+          <a class="btn btn--ghost-dark btn--lg" href="../solutions/">Browse solutions</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer id="site-footer"></footer>
 </body>
 </html>

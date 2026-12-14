@@ -1,1 +1,36 @@
-if(!self.define){let s,e={};const i=(i,n)=>(i=new URL(i+".js",n).href,e[i]||new Promise(e=>{if("document"in self){const s=document.createElement("script");s.src=i,s.onload=e,document.head.appendChild(s)}else s=i,importScripts(i),e()}).then(()=>{let s=e[i];if(!s)throw new Error(`Module ${i} didn’t register its module`);return s}));self.define=(n,r)=>{const l=s||("document"in self?document.currentScript.src:"")||location.href;if(e[l])return;let o={};const a=s=>i(s,l),t={module:{uri:l},exports:o,require:a};e[l]=Promise.all(n.map(s=>t[s]||a(s))).then(s=>(r(...s),o))}}define(["./workbox-9c191d2f"],function(s){"use strict";self.skipWaiting(),s.clientsClaim(),s.precacheAndRoute([{url:"registerSW.js",revision:"402b66900e731ca748771b6fc5e7a068"},{url:"index.html",revision:"ed2e8a4a75fb15b8d789e96906001e3d"},{url:"favicon.svg",revision:"9fb992fafcbbdad51356afa2d214be67"},{url:"favicon.ico",revision:"c30c7d42707a47a3f4591831641e50dc"},{url:"apple-touch-icon.png",revision:"adac816bba1f669a22b1c3d5f7ea9649"},{url:"assets/xlsx-CV7tZFmt.js",revision:"027d9d4b94ebb7cc01ec1918f048ae86"},{url:"assets/source-sans-3-latin-ext-HjV1MJGe.woff2",revision:"60938528c1835fdaf55d033809b0e656"},{url:"assets/source-sans-3-latin-DJS56XP8.woff2",revision:"fb6579a30024913f55d1f11d5f6485e4"},{url:"assets/purify.es-BwoZCkIS.js",revision:"ad17b425ec6876b298654f6e12ba0272"},{url:"assets/pdf-62yAQRMh.js",revision:"5251242cdd1817e7bb3f9f5271579978"},{url:"assets/model-DyGHMjP2.js",revision:"c7be83697600ec812a7fc8d1f3472b32"},{url:"assets/index.es-CKF6O19j.js",revision:"bc2f19fc22f69644e7d8c96aac6207f2"},{url:"assets/index-noL58BdD.js",revision:"ab8d87b1f0b82dcb782ed73694a5186b"},{url:"assets/index-C_lt-0Jh.css",revision:"38dd7efa2a2470445007d8c2b7fc11f7"},{url:"assets/html2canvas.esm-CBrSDip1.js",revision:"9f7a6f3253ff960324a674ef838012f2"},{url:"assets/export-Bc2X2ymg.js",revision:"aeb869f22c0ce6cb173d399b323df7d1"},{url:"assets/docx-BHbzlfqf.js",revision:"a52619ea38c55a80bc7d3d5e1936e476"},{url:"apple-touch-icon.png",revision:"adac816bba1f669a22b1c3d5f7ea9649"},{url:"favicon.ico",revision:"c30c7d42707a47a3f4591831641e50dc"},{url:"favicon.svg",revision:"9fb992fafcbbdad51356afa2d214be67"},{url:"manifest.webmanifest",revision:"7d8322b8876e22c70bcd6225ee28c9bb"}],{}),s.cleanupOutdatedCaches(),s.registerRoute(new s.NavigationRoute(s.createHandlerBoundToURL("index.html")))});
+// Self-destructing service worker -- the main /reckoner/ calculator is retired
+// (Dec 2026) and /reckoner/ now shows the site's not-found page; only
+// /reckoner/on-prem/ (and /reckoner/cloud/) remain.
+//
+// The old main worker was registered with scope /reckoner/, so it also took
+// over /reckoner/on-prem/ and /reckoner/cloud/ and answered them with its own
+// cached index.html -- wrong calculator, and its ../assets/main.js resolved to
+// the wrong folder, so the site header, footer and menu were missing. It would
+// also keep showing that cached calculator at /reckoner/ after the page was
+// removed from the server.
+//
+// Browsers re-fetch this file on every visit inside that scope. Visitors who
+// still have the old worker get this one instead: it deletes the old worker's
+// precache (only that one -- the on-prem and cloud workers keep theirs),
+// unregisters itself, and reloads any tab it controlled, so the page comes
+// from the network (the not-found page at /reckoner/, the right calculator
+// elsewhere).
+//
+// Keep this file published at reckoner/sw.js: do not delete it, 404 it or
+// redirect it -- the old worker is only removed when this script loads. It is
+// not a Workbox worker, so tools/sw-revisions.js no longer touches it.
+self.addEventListener('install', () => self.skipWaiting());
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const scope = self.registration.scope; // e.g. https://iamlogic.com/reckoner/
+    const names = await caches.keys();
+    // Workbox names its precache "workbox-precache-v2-<scope>". The on-prem and
+    // cloud caches end in ".../reckoner/on-prem/" or ".../reckoner/cloud/", so
+    // they don't match.
+    await Promise.all(names.filter(n => n.endsWith('-' + scope)).map(n => caches.delete(n)));
+    await self.registration.unregister();
+    const tabs = await self.clients.matchAll({ type: 'window' });
+    await Promise.all(tabs.map(tab => tab.navigate(tab.url).catch(() => {})));
+  })());
+});

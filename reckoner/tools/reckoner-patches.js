@@ -7,7 +7,7 @@
  *
  * READ THIS BEFORE YOU TOUCH THE RECKONER
  * The reckoner is a compiled Vite/React app. Its SOURCE IS NOT IN THIS REPO --
- * only the built output under reckoner/, reckoner/cloud/ and reckoner/on-prem/.
+ * only the built output under reckoner/cloud/ and reckoner/on-prem/.
  * So everything below is a surgical string edit against minified JavaScript.
  *
  * Whenever someone rebuilds the reckoner from the real source tree and drops the
@@ -371,7 +371,7 @@ if (require.main === module) {
   const fs = require('fs');
   const path = require('path');
   const ROOT = path.resolve(__dirname, '..');
-  const DIRS = ['', 'cloud', 'on-prem'];
+  const DIRS = ['cloud', 'on-prem']; // the root copy is retired; reckoner/sw.js is a self-destruct worker
   const APPLY = process.argv.includes('--apply');
 
   const resolve = dir => {
