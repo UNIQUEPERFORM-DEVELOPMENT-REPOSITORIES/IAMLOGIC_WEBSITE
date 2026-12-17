@@ -3,7 +3,7 @@
 	xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 	<url>
 		<loc>https://iamlogic.com/</loc>
-		<lastmod>2026-12-04</lastmod>
+		<lastmod>2026-12-08</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/about/</loc>
@@ -19,75 +19,75 @@
 	</url>
 	<url>
 		<loc>https://iamlogic.com/blog/control-breach-detection/</loc>
-		<lastmod>2026-11-23</lastmod>
+		<lastmod>2026-12-08</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/blog/access-certification-rubber-stamping/</loc>
-		<lastmod>2026-11-11</lastmod>
+		<lastmod>2026-11-23</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/blog/build-cloud-identity-governance-for-enterprise/</loc>
-		<lastmod>2026-10-26</lastmod>
+		<lastmod>2026-10-29</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/blog/dpdp-act-2025-implementation-checklist/</loc>
-		<lastmod>2026-10-30</lastmod>
+		<lastmod>2026-11-02</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/blog/dpdp-act-iam-readiness-checklist/</loc>
-		<lastmod>2026-10-17</lastmod>
+		<lastmod>2026-11-02</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/blog/how-to-choose-the-right-iam-solution-for-your-organization/</loc>
-		<lastmod>2026-10-26</lastmod>
+		<lastmod>2026-11-03</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/blog/how-to-extend-mfa-to-legacy-applications-without-rebuilding-them/</loc>
-		<lastmod>2026-10-21</lastmod>
+		<lastmod>2026-11-03</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/blog/identity-governance-audit-evidence-rbi-sebi-irdai/</loc>
-		<lastmod>2026-10-30</lastmod>
+		<lastmod>2026-11-02</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/blog/identity-governance-challenges/</loc>
-		<lastmod>2026-10-26</lastmod>
+		<lastmod>2026-12-08</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/blog/joiner-mover-leaver-automation-guide/</loc>
-		<lastmod>2026-12-04</lastmod>
+		<lastmod>2026-12-07</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/blog/mfa-for-custom-and-legacy-applications-key-implementation-challenges/</loc>
-		<lastmod>2026-10-21</lastmod>
+		<lastmod>2026-11-03</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/blog/on-premises-vs-cloud-iam-data-sovereignty/</loc>
-		<lastmod>2026-10-26</lastmod>
+		<lastmod>2026-10-28</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/blog/passwordless-authentication-rollout-india/</loc>
-		<lastmod>2026-10-17</lastmod>
+		<lastmod>2026-10-28</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/blog/what-to-look-for-when-evaluating-enterprise-iam-software/</loc>
-		<lastmod>2026-10-26</lastmod>
+		<lastmod>2026-11-02</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/careers/</loc>
-		<lastmod>2026-09-10</lastmod>
+		<lastmod>2026-12-17</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/compare/iam-sso-platform-comparison/</loc>
-		<lastmod>2026-12-04</lastmod>
+		<lastmod>2026-12-02</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/compare/iga-platform-comparison/</loc>
-		<lastmod>2026-12-04</lastmod>
+		<lastmod>2026-12-02</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/compliance/</loc>
-		<lastmod>2026-10-30</lastmod>
+		<lastmod>2026-11-02</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/compliance/dpdp-act/</loc>
@@ -99,7 +99,7 @@
 	</url>
 	<url>
 		<loc>https://iamlogic.com/compliance/iso-27001/</loc>
-		<lastmod>2026-12-04</lastmod>
+		<lastmod>2026-12-07</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/compliance/rbi-cybersecurity-framework/</loc>
@@ -111,11 +111,11 @@
 	</url>
 	<url>
 		<loc>https://iamlogic.com/contact/</loc>
-		<lastmod>2026-10-17</lastmod>
+		<lastmod>2026-10-28</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/demo/</loc>
-		<lastmod>2026-10-17</lastmod>
+		<lastmod>2026-10-28</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/integrations/</loc>
@@ -123,19 +123,19 @@
 	</url>
 	<url>
 		<loc>https://iamlogic.com/partners/</loc>
-		<lastmod>2026-09-10</lastmod>
+		<lastmod>2026-10-28</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/partners/apply/</loc>
-		<lastmod>2026-10-17</lastmod>
+		<lastmod>2026-10-28</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/platform/</loc>
-		<lastmod>2026-10-26</lastmod>
+		<lastmod>2026-11-03</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/privacy/</loc>
-		<lastmod>2026-10-17</lastmod>
+		<lastmod>2026-10-29</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/products/access-manager/</loc>
@@ -151,7 +151,7 @@
 	</url>
 	<url>
 		<loc>https://iamlogic.com/resources/</loc>
-		<lastmod>2026-10-30</lastmod>
+		<lastmod>2026-11-02</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/resources/case-studies/</loc>
@@ -159,11 +159,11 @@
 	</url>
 	<url>
 		<loc>https://iamlogic.com/resources/case-studies/access-certification-automation-at-scale/</loc>
-		<lastmod>2026-10-17</lastmod>
+		<lastmod>2026-10-29</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/resources/case-studies/identity-lifecycle-automation-jml/</loc>
-		<lastmod>2026-10-17</lastmod>
+		<lastmod>2026-10-29</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/resources/case-studies/sso-mfa-privileged-access-protection/</loc>
@@ -171,7 +171,7 @@
 	</url>
 	<url>
 		<loc>https://iamlogic.com/resources/downloads/</loc>
-		<lastmod>2026-10-30</lastmod>
+		<lastmod>2026-11-02</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/security/</loc>
@@ -183,15 +183,15 @@
 	</url>
 	<url>
 		<loc>https://iamlogic.com/solutions/</loc>
-		<lastmod>2026-12-04</lastmod>
-	</url>
-	<url>
-		<loc>https://iamlogic.com/solutions/access-reviews-audit/</loc>
 		<lastmod>2026-12-07</lastmod>
 	</url>
 	<url>
+		<loc>https://iamlogic.com/solutions/access-reviews-audit/</loc>
+		<lastmod>2026-12-08</lastmod>
+	</url>
+	<url>
 		<loc>https://iamlogic.com/solutions/banking-financial-services/</loc>
-		<lastmod>2026-10-26</lastmod>
+		<lastmod>2026-11-03</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/solutions/government-psu/</loc>
@@ -203,19 +203,19 @@
 	</url>
 	<url>
 		<loc>https://iamlogic.com/solutions/hybrid-workforce/</loc>
-		<lastmod>2026-12-07</lastmod>
+		<lastmod>2026-12-08</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/solutions/insurance/</loc>
-		<lastmod>2026-10-26</lastmod>
+		<lastmod>2026-10-29</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/solutions/it-ites/</loc>
-		<lastmod>2026-10-26</lastmod>
+		<lastmod>2026-10-29</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/solutions/joiner-mover-leaver-automation/</loc>
-		<lastmod>2026-12-07</lastmod>
+		<lastmod>2026-12-08</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/solutions/legacy-application-sso/</loc>
@@ -223,22 +223,22 @@
 	</url>
 	<url>
 		<loc>https://iamlogic.com/solutions/manufacturing/</loc>
-		<lastmod>2026-10-30</lastmod>
+		<lastmod>2026-11-03</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/solutions/nbfc-fintech/</loc>
-		<lastmod>2026-10-26</lastmod>
+		<lastmod>2026-11-03</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/solutions/passwordless-authentication/</loc>
-		<lastmod>2026-12-07</lastmod>
+		<lastmod>2026-12-08</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/solutions/zero-trust-access/</loc>
-		<lastmod>2026-12-07</lastmod>
+		<lastmod>2026-12-08</lastmod>
 	</url>
 	<url>
 		<loc>https://iamlogic.com/terms/</loc>
-		<lastmod>2026-10-17</lastmod>
+		<lastmod>2026-12-17</lastmod>
 	</url>
 </urlset>
