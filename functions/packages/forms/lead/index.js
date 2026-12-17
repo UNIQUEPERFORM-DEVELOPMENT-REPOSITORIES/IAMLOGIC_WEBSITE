@@ -77,7 +77,7 @@ async function verifyTurnstile(token) {
   body.append("secret", process.env.TURNSTILE_SECRET);
   body.append("response", token);
   try {
-    var r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: body });
+    var r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: body, signal: AbortSignal.timeout(5000) });
     var d = await r.json();
     return { ok: !!d.success, codes: d["error-codes"] || [] };
   } catch (e) { return { ok: false, codes: ["verify-fetch-failed"] }; }
