@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Ticket-Based Provisioning for Applications Without APIs | IamLogic</title>
-  <meta name="description" content="How to govern access to applications that have no API, or no API for some operations: IGA raises a ticket in your ITSM tool, your team does the change, and IGA syncs it back when the ticket closes."/>
+  <meta name="description" content="How to govern access to apps with no API: IGA raises a ticket in your ITSM tool, your team makes the change, and IGA syncs it back when the ticket closes."/>
   <meta name="author" content="Sachin">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://iamlogic.com/blog/ticket-based-provisioning-applications-without-apis/">
@@ -19,7 +19,7 @@
   <meta property="og:site_name" content="IamLogic">
   <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="Ticket-Based Provisioning for Applications Without APIs | IamLogic">
-  <meta property="og:description" content="How to govern access to applications that have no API, or no API for some operations: IGA raises a ticket in your ITSM tool, your team does the change, and IGA syncs it back when the ticket closes.">
+  <meta property="og:description" content="How to govern access to apps with no API: IGA raises a ticket in your ITSM tool, your team makes the change, and IGA syncs it back when the ticket closes.">
   <meta property="og:url" content="https://iamlogic.com/blog/ticket-based-provisioning-applications-without-apis/">
   <meta property="og:image" content="https://iamlogic.com/assets/blog/ticket-based-provisioning-applications-without-apis.png">
   <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
   <meta property="article:author" content="Sachin">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ticket-Based Provisioning for Applications Without APIs | IamLogic">
-  <meta name="twitter:description" content="How to govern access to applications that have no API, or no API for some operations: IGA raises a ticket in your ITSM tool, your team does the change, and IGA syncs it back when the ticket closes.">
+  <meta name="twitter:description" content="How to govern access to apps with no API: IGA raises a ticket in your ITSM tool, your team makes the change, and IGA syncs it back when the ticket closes.">
   <meta name="twitter:image" content="https://iamlogic.com/assets/blog/ticket-based-provisioning-applications-without-apis.png">
 
   <link rel="preload" href="../../assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -49,11 +49,11 @@
   },
   "url": "https://iamlogic.com/blog/ticket-based-provisioning-applications-without-apis/",
   "headline": "Ticket-Based Provisioning: How to Govern Access to Applications Without APIs",
-  "description": "How to govern access to applications that have no API, or no API for some operations: IGA raises a ticket in your ITSM tool, your team does the change, and IGA syncs it back when the ticket closes.",
+  "description": "How to govern access to apps with no API: IGA raises a ticket in your ITSM tool, your team makes the change, and IGA syncs it back when the ticket closes.",
   "image": "https://iamlogic.com/assets/blog/ticket-based-provisioning-applications-without-apis.png",
   "articleSection": "Identity Governance",
   "inLanguage": "en-IN",
-  "wordCount": 2242,
+  "wordCount": 2868,
   "datePublished": "2026-12-20",
   "dateModified": "2026-12-20",
   "isPartOf": {
@@ -218,7 +218,7 @@
 
           <figure class="article-featured-image">
             <img src="../../assets/blog/ticket-based-provisioning-applications-without-apis.webp" width="1672" height="941"
-                 alt="Ticket-based provisioning — an approved access request flows from IamLogic IGA into a ticket in the ITSM tool, a support team makes the change in an application without an API, and the closed ticket syncs back to IGA">
+                 alt="Ticket-based provisioning: an approved request becomes an ITSM ticket, the team makes the change, and the closed ticket syncs back to IGA">
           </figure>
 
           <div class="article-intro">
@@ -338,7 +338,8 @@
 
                 <section><h2 id="how-ticket-based-provisioning-works">How Ticket-Based Provisioning Works, Step by Step</h2><div class="stack"><p>Here is the full journey of one access change in IamLogic IGA, from the request to the updated record.</p>
                   <figure>
-                    <img src="../../assets/blog/ticket-based-provisioning-applications-without-apis-how-it-works.webp" width="1672" height="941" loading="lazy" decoding="async" alt="How ticket-based provisioning works — after access is approved through a request or a joiner, mover or leaver event, the connector tries the application's API; if the API supports the change it is done automatically, and if it cannot, a ticket is raised in the ITSM tool with the user, application and access details; the team makes the change and closes the ticket, then IGA syncs and updates its records: account linked, access added or removed, and audit trail updated">
+                    <img src="../../assets/blog/ticket-based-provisioning-applications-without-apis-how-it-works.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Flow diagram: IGA tries the API, raises an ITSM ticket if it cannot, the team closes it, and IGA syncs its records">
+                    <figcaption>After access is approved through a request or a joiner, mover or leaver event, the connector tries the application's API; if the API supports the change it is done automatically, and if it cannot, a ticket is raised in the ITSM tool with the user, application and access details; the team makes the change and closes the ticket, then IGA syncs and updates its records: account linked, access added or removed, and audit trail updated</figcaption>
                   </figure></div></section>
 
                 <section><h3 id="step-1-access-is-requested-and-approved">Step 1: Access Is Requested and Approved</h3><div class="stack"><p>The change starts in the same way as any other. A user requests access from the catalogue, a manager requests it for a team member, or a joiner, mover or leaver event triggers it. The request goes through its normal approval workflow. Nothing about this step changes because the application is disconnected, so users and approvers see one consistent process for every application.</p></div></section>
