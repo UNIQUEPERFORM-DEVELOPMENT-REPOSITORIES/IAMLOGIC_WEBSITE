@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Ticket-Based Provisioning for Applications Without APIs | IamLogic</title>
+  <meta name="description" content="How to govern access to applications that have no API, or no API for some operations: IGA raises a ticket in your ITSM tool, your team does the change, and IGA syncs it back when the ticket closes."/>
+  <meta name="author" content="Sachin">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://iamlogic.com/blog/ticket-based-provisioning-applications-without-apis/">
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <meta name="theme-color" content="#3a2a85">
+
+  <!-- Open Graph / X — share cards for this article -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="IamLogic">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Ticket-Based Provisioning for Applications Without APIs | IamLogic">
+  <meta property="og:description" content="How to govern access to applications that have no API, or no API for some operations: IGA raises a ticket in your ITSM tool, your team does the change, and IGA syncs it back when the ticket closes.">
+  <meta property="og:url" content="https://iamlogic.com/blog/ticket-based-provisioning-applications-without-apis/">
+  <meta property="og:image" content="https://iamlogic.com/assets/blog/ticket-based-provisioning-applications-without-apis.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IamLogic — Ticket-based provisioning: how to govern access to applications without APIs">
+  <meta property="article:published_time" content="2026-12-20">
+  <meta property="article:modified_time" content="2026-12-20">
+  <meta property="article:section" content="Identity Governance">
+  <meta property="article:author" content="Sachin">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ticket-Based Provisioning for Applications Without APIs | IamLogic">
+  <meta name="twitter:description" content="How to govern access to applications that have no API, or no API for some operations: IGA raises a ticket in your ITSM tool, your team does the change, and IGA syncs it back when the ticket closes.">
+  <meta name="twitter:image" content="https://iamlogic.com/assets/blog/ticket-based-provisioning-applications-without-apis.png">
+
+  <link rel="preload" href="../../assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/main.js" defer></script>
+  <script src="../../assets/blog.js" defer></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://iamlogic.com/blog/ticket-based-provisioning-applications-without-apis/#article",
+  "mainEntityOfPage": {
+    "@id": "https://iamlogic.com/blog/ticket-based-provisioning-applications-without-apis/#webpage"
+  },
+  "url": "https://iamlogic.com/blog/ticket-based-provisioning-applications-without-apis/",
+  "headline": "Ticket-Based Provisioning: How to Govern Access to Applications Without APIs",
+  "description": "How to govern access to applications that have no API, or no API for some operations: IGA raises a ticket in your ITSM tool, your team does the change, and IGA syncs it back when the ticket closes.",
+  "image": "https://iamlogic.com/assets/blog/ticket-based-provisioning-applications-without-apis.png",
+  "articleSection": "Identity Governance",
+  "inLanguage": "en-IN",
+  "wordCount": 2242,
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "isPartOf": {
+    "@id": "https://iamlogic.com/blog/#blog"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://iamlogic.com/#person-sachin",
+    "name": "Sachin",
+    "jobTitle": "IGA Developer — IamLogic",
+    "worksFor": {
+      "@id": "https://iamlogic.com/#organization"
+    },
+    "description": "Sachin is an IGA Developer at IamLogic, working on the system design and core logic of IamLogic IGA and implementing it."
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://iamlogic.com/#organization",
+    "name": "IamLogic",
+    "url": "https://iamlogic.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "@id": "https://iamlogic.com/#logo",
+      "url": "https://iamlogic.com/apple-touch-icon.png",
+      "contentUrl": "https://iamlogic.com/apple-touch-icon.png",
+      "width": 180,
+      "height": 180,
+      "caption": "IamLogic"
+    }
+  }
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://iamlogic.com/blog/ticket-based-provisioning-applications-without-apis/#webpage",
+  "url": "https://iamlogic.com/blog/ticket-based-provisioning-applications-without-apis/",
+  "name": "Ticket-Based Provisioning for Applications Without APIs | IamLogic",
+  "isPartOf": {
+    "@id": "https://iamlogic.com/#website"
+  },
+  "breadcrumb": {
+    "@id": "https://iamlogic.com/blog/ticket-based-provisioning-applications-without-apis/#breadcrumb"
+  }
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://iamlogic.com/blog/ticket-based-provisioning-applications-without-apis/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://iamlogic.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://iamlogic.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Ticket-Based Provisioning",
+      "item": "https://iamlogic.com/blog/ticket-based-provisioning-applications-without-apis/"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://iamlogic.com/blog/ticket-based-provisioning-applications-without-apis/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is ticket-based provisioning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ticket-based provisioning is a way to carry out access changes in applications that cannot be changed automatically. Instead of calling an API, the identity governance system raises a ticket in the organisation's ticketing tool with the details of the change. A person makes the change in the application and closes the ticket, and the governance system then updates its own records."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is a ticket raised instead of an automatic change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In two cases: when the application has no API at all, and when the application has an API that does not support a particular operation, for example it can add users to groups but cannot create or delete accounts. Supported operations stay automatic, and only the unsupported ones are sent as tickets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which ticketing tools can be used?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "IamLogic IGA works with ServiceNow and Zoho Desk, and other ITSM tools can be connected through its Python connector framework. The ticketing tool is configured once, and every ticket raised by IGA goes to it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the access granted as soon as the ticket is raised?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Raising the ticket only hands the work to your team. IGA treats the change as complete, and updates the user's accounts, entitlements and permissions in its records, only after the ticket is closed in the ticketing tool."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do ticketed changes count as governed access for audits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, as long as the ticket is raised by the governance system and linked to the request or event behind it. Each change then has a request, an approval, a ticket number, the person or team who did the work and the date it was closed, which is the trail auditors ask for under RBI, SEBI, IRDAI and ISO 27001 reviews."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T5LC3HBB"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header id="site-header"></header>
+  <main id="main">
+    <article class="article article--post">
+      <div class="container">
+        <div class="article-shell">
+          <nav class="breadcrumbs breadcrumbs--blog" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="../../">Home</a></li>
+              <li><span aria-hidden="true">/</span><a href="../../blog/">Blog</a></li>
+              <li><span aria-hidden="true">/</span><span aria-current="page">Ticket-Based Provisioning</span></li>
+            </ol>
+          </nav>
+
+          <header class="article-head">
+            <p class="article-eyebrow">Identity Governance</p>
+            <h1>Ticket-Based Provisioning: How to Govern Access to Applications Without APIs</h1>
+            <ul class="article-meta">
+              <li><strong>Sachin</strong></li>
+              <li>Last updated <time datetime="2026-12-20">20 December 2026</time></li>
+              <li>7 min read</li>
+              <li class="share-inline" data-share-inline>
+                <button type="button" class="share-inline__toggle" aria-expanded="false" aria-label="Share this article">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 13.5 6.8 4"></path><path d="m15.4 6.5-6.8 4"></path></svg>
+                  Share
+                </button>
+              </li>
+            </ul>
+          </header>
+
+          <figure class="article-featured-image">
+            <img src="../../assets/blog/ticket-based-provisioning-applications-without-apis.webp" width="1672" height="941"
+                 alt="Ticket-based provisioning — an approved access request flows from IamLogic IGA into a ticket in the ITSM tool, a support team makes the change in an application without an API, and the closed ticket syncs back to IGA">
+          </figure>
+
+          <div class="article-intro">
+            <div class="stack"><p>Identity governance works best when access changes happen automatically. A user is approved for access, a connector calls the application's API, and the account or group membership is in place within minutes. For cloud apps and directories, that is how most provisioning works today.</p><p>But almost every enterprise also runs applications that cannot be changed this way: a core banking module, a plant-floor system, a vendor portal, an old in-house application. Some have no API at all. Others have an API that handles some changes but not all of them. Access to these systems is often still granted by email, and nobody can say for sure who has what. This article explains how <strong>ticket-based provisioning</strong> brings these applications under the same governance as everything else, and what happens at each step.</p></div>
+          </div>
+
+          <div class="article-layout">
+            <aside class="article-rail">
+              <div class="rail-inner">
+                <!-- Pinned in stages on desktop: contents (folds 1-2), related (3-4), CTA (rest) -->
+                <div class="rail-seg rail-seg--toc">
+                  <details class="toc" data-toc data-rail-card open>
+                    <summary>Table of contents</summary>
+                  </details>
+                </div>
+                <div class="rail-seg rail-seg--related">
+                  <div class="rail-stack">
+                    <details class="rail-related" data-rail-card open>
+                      <summary>Related resources</summary>
+                      <nav class="rail-nav" aria-label="Related resources">
+                        <ul class="rail-list">
+                          <li><a href="../../products/identity-governance/" data-blog-track="related_click">
+                            <span class="rail-list__cat">Product</span>
+                            <span class="rail-list__title">IamLogic IGA</span>
+                          </a></li>
+                          <li><a href="../../integrations/" data-blog-track="related_click">
+                            <span class="rail-list__cat">Integrations</span>
+                            <span class="rail-list__title">Connectors &amp; ITSM ticketing</span>
+                          </a></li>
+                          <li><a href="../../solutions/joiner-mover-leaver-automation/" data-blog-track="related_click">
+                            <span class="rail-list__cat">Solution</span>
+                            <span class="rail-list__title">Joiner-mover-leaver automation</span>
+                          </a></li>
+                          <li><a href="../../blog/control-breach-detection/" data-blog-track="related_click">
+                            <span class="rail-list__cat">Article</span>
+                            <span class="rail-list__title">Control Breach Detection</span>
+                          </a></li>
+                        </ul>
+                      </nav>
+                    </details>
+                    <details class="rail-recent" data-rail-card data-related-posts open>
+                      <summary>Related articles</summary>
+                      <nav class="rail-nav" aria-label="Related articles">
+                        <ul class="rail-list">
+                          <li><a href="../../blog/control-breach-detection/" data-blog-track="recent_click">
+                            <span class="rail-list__cat">Identity Governance</span>
+                            <span class="rail-list__title">Control Breach Detection</span>
+                          </a></li>
+                          <li><a href="../../blog/joiner-mover-leaver-automation-guide/" data-blog-track="recent_click">
+                            <span class="rail-list__cat">Identity Governance</span>
+                            <span class="rail-list__title">Joiner-Mover-Leaver Automation</span>
+                          </a></li>
+                          <li><a href="../../blog/access-certification-rubber-stamping/" data-blog-track="recent_click">
+                            <span class="rail-list__cat">Identity Governance</span>
+                            <span class="rail-list__title">Access Certification Campaigns</span>
+                          </a></li>
+                          <li><a href="../../blog/identity-governance-audit-evidence-rbi-sebi-irdai/" data-blog-track="recent_click">
+                            <span class="rail-list__cat">Compliance</span>
+                            <span class="rail-list__title">Identity Governance for RBI, SEBI and IRDAI Audits</span>
+                          </a></li>
+                        </ul>
+                        <a class="rail-more" href="../../blog/">All articles &rarr;</a>
+                      </nav>
+                    </details>
+                  </div>
+                </div>
+                <div class="rail-seg rail-seg--cta">
+                  <div class="rail-cta">
+                    <p class="rail-cta__title">Automate Governance with IamLogic IGA</p>
+                    <ul class="check-list rail-cta__list">
+                      <li>Ticketing-workflow provisioning for non-API applications</li>
+                      <li>ServiceNow, Zoho Desk or your own ITSM tool</li>
+                      <li>Python connector framework for custom apps</li>
+                      <li>Full request-to-grant audit trail</li>
+                    </ul>
+                    <div class="rail-cta__actions">
+                      <a class="btn btn--on-dark btn--block" href="../../demo/" data-blog-track="cta_demo">Request a Demo <i data-icon="arrow-right"></i></a>
+                      <a class="btn btn--ghost-dark btn--block" href="../../contact/" data-blog-track="cta_contact">Contact Us</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <div class="article-main">
+              <aside class="key-takeaways">
+                <h2>Key takeaways</h2>
+                <ul class="check-list">
+                <li>Many enterprise applications have no API, or have an API that does not support every access change, such as creating or deleting accounts.</li>
+                <li>Ticket-based provisioning lets the governance system raise a ticket for those changes in the ITSM tool your teams already use.</li>
+                <li>Changes the API can make stay automatic. Only the changes it cannot make become tickets.</li>
+                <li>The ticket carries everything the team needs: who the access is for, which application, and the account, entitlement or permission details.</li>
+                <li>When the team closes the ticket, the governance system syncs the result and updates its records, so access data stays accurate.</li>
+                <li>Every manual change keeps its request, approval and ticket number, which supports audit reviews.</li>
+                </ul>
+              </aside>
+
+              <div class="article__body">
+
+                <section><h2 id="the-applications-automation-cannot-reach">The Applications Automation Cannot Reach</h2><div class="stack"><p>An Identity Governance and Administration (IGA) platform changes access in an application through a <strong>connector</strong>: a piece of software that talks to the application, usually through its API, to create accounts, add group memberships or remove access. Connectors are what make automated provisioning possible. But they depend on the application offering a way in. There are two situations where it does not.</p></div></section>
+
+                <section><h3 id="applications-with-no-api">1. Applications With No API at All</h3><div class="stack"><p>Some applications simply have no interface that another system can call. Users are created and managed only through the application's own admin screens. This is common with older in-house applications, specialised industry software, some on-premises vendor products and systems that are run by a third party on your behalf. These are often called <strong>disconnected applications</strong>.</p></div></section>
+
+                <section><h3 id="applications-with-a-partial-api">2. Applications With an API That Does Not Cover Every Operation</h3><div class="stack"><p>This case is more common, and easier to miss. The application does have an API, so a connector can read accounts and make some changes, but not all of them. For example, the API might let you add a user to a group but not create a new user. It might allow you to disable an account but not delete one. Some applications let you read permissions but change them only from the admin console.</p><p>Without a fallback, organisations end up with a split process: part of the access is governed automatically, and the rest is handled by email and remembered by whoever did the work.</p></div></section>
+
+                <section><h2 id="what-goes-wrong-with-email-and-spreadsheets">What Goes Wrong When These Changes Are Handled by Email</h2><div class="stack"><p>When an application cannot be changed automatically, the usual workaround is to email the application team or log a request by hand. It gets the job done, but it creates real gaps:</p>
+                  <ul class="dot-list no-li-flex">
+                    <li><strong>No link to the approval</strong>: the email is separate from the access request, so there is no easy way to prove that a change was approved before it was made.</li>
+                    <li><strong>Missing details</strong>: the team receiving the email has to ask for the employee ID, the exact role or the account attributes, which slows the work down.</li>
+                    <li><strong>No one knows when it is done</strong>: the requester and the governance team are not told when the change is complete, so they cannot tell whether access is live.</li>
+                    <li><strong>Records drift</strong>: the governance system still shows the old access, or no access at all, so reports and access reviews are wrong.</li>
+                    <li><strong>Leavers keep access</strong>: removal requests sent by email are the easiest to forget, and a leaver's account in a disconnected application can stay active for months.</li>
+                  </ul>
+                  <p>Auditors notice this quickly. If you cannot show the approval and the completion date for a change in a disconnected application, it is a finding, however well the rest of your governance works.</p></div></section>
+
+                <section><h2 id="what-is-ticket-based-provisioning">What Is Ticket-Based Provisioning?</h2><div class="stack"><p><strong>Ticket-based provisioning</strong> connects the governance system to your IT service management (ITSM) or helpdesk tool, such as ServiceNow or Zoho Desk. When a change cannot be made through a connector, the governance system raises a ticket automatically, with all the details of the change. Your application team does the work by hand, as they do today, and closes the ticket. The governance system then picks up the closed ticket and updates its own records to match.</p><p>The work itself is still manual, but everything around it is governed. The request and the approval come first. The ticket is raised by the system, not by a person. And the access is recorded only when the ticket is closed.</p></div></section>
+
+                <section><h2 id="how-ticket-based-provisioning-works">How Ticket-Based Provisioning Works, Step by Step</h2><div class="stack"><p>Here is the full journey of one access change in IamLogic IGA, from the request to the updated record.</p>
+                  <figure>
+                    <img src="../../assets/blog/ticket-based-provisioning-applications-without-apis-how-it-works.webp" width="1672" height="941" loading="lazy" decoding="async" alt="How ticket-based provisioning works — after access is approved through a request or a joiner, mover or leaver event, the connector tries the application's API; if the API supports the change it is done automatically, and if it cannot, a ticket is raised in the ITSM tool with the user, application and access details; the team makes the change and closes the ticket, then IGA syncs and updates its records: account linked, access added or removed, and audit trail updated">
+                  </figure></div></section>
+
+                <section><h3 id="step-1-access-is-requested-and-approved">Step 1: Access Is Requested and Approved</h3><div class="stack"><p>The change starts in the same way as any other. A user requests access from the catalogue, a manager requests it for a team member, or a joiner, mover or leaver event triggers it. The request goes through its normal approval workflow. Nothing about this step changes because the application is disconnected, so users and approvers see one consistent process for every application.</p></div></section>
+
+                <section><h3 id="step-2-iga-tries-the-connector">Step 2: IGA Sends the Change to the Application's Connector</h3><div class="stack"><p>Once approved, IGA hands the change to the connector configured for the application. If the connector can make the change through the API, it does, and the request is complete. If the connector cannot make that particular change, it tells IGA that this operation has to be done through a ticket. This is decided <em>per operation</em>, so one application can have entitlement assignments done automatically and account creation done through tickets.</p></div></section>
+
+                <section><h3 id="step-3-iga-raises-the-ticket">Step 3: IGA Raises the Ticket With All the Details</h3><div class="stack"><p>IGA creates the ticket in the configured ticketing tool straight away, without anyone logging it by hand. The ticket includes:</p>
+                  <ul class="dot-list no-li-flex">
+                    <li><strong>A clear subject</strong> taken from the access request, lifecycle event or bulk operation, so the team knows what the work is part of.</li>
+                    <li><strong>Contact details</strong> of the person the access is for: name, email and phone number.</li>
+                    <li><strong>The application</strong> and its description.</li>
+                    <li><strong>The details of the change</strong>: the account attributes for a new account, or the entitlement or permission to add or remove.</li>
+                  </ul>
+                  <p>Two safeguards keep tickets usable and safe. Fields that look like secrets, such as passwords, tokens and API keys, are never copied into the ticket, because tickets are read by many people in an external system. Very long lists, such as an account with thousands of entitlements, are shortened to a preview so the ticket stays within the ticketing tool's size limit, with a note to see IGA for the full details.</p><p>The ticket number is stored against the request in IGA. The request shows that a ticket is open, so the requester and administrators can see where things stand.</p></div></section>
+
+                <section><h3 id="step-4-your-team-makes-the-change">Step 4: Your Team Makes the Change and Closes the Ticket</h3><div class="stack"><p>The application team picks up the ticket in the tool they already use, with the queues, assignments and SLAs they already have. They make the change in the application, for example creating the account or adding the role, and close the ticket. There is no new tool to learn and no need to log in to IGA to complete the work.</p></div></section>
+
+                <section><h3 id="step-5-iga-syncs-the-closed-ticket">Step 5: IGA Syncs the Closed Ticket and Updates Its Records</h3><div class="stack"><p>IGA checks the status of its open tickets in the ticketing tool. Administrators can check a single ticket, all the tickets behind a request, or every open ticket at once as a background sync. When a ticket is found <strong>Closed</strong>, IGA completes the change on its side:</p>
+                  <ul class="dot-list no-li-flex">
+                    <li>For a new account, it links the account to the user, using the attributes from the original request.</li>
+                    <li>For a deleted account, it removes the account and the entitlements and permissions that came with it.</li>
+                    <li>For an enabled or disabled account, it updates the account's status.</li>
+                    <li>For an entitlement or permission, it adds it to or removes it from the user's access.</li>
+                    <li>For a role, it updates each application in the role and marks the role request complete once every part of it is done.</li>
+                  </ul>
+                  <p>The request is then marked as provisioned and synced. If IGA cannot apply the result, for example an entitlement was approved but the user has no account in that application, the request is marked as not synced with the reason shown, so an administrator can follow it up instead of the gap going unnoticed. And if a ticket for temporary access is closed after the access period has already ended, IGA does not record the access as granted.</p></div></section>
+
+                <section><h2 id="which-changes-can-go-through-a-ticket">Which Access Changes Can Go Through a Ticket?</h2>
+                  <div class="stack">
+                  <p>Any change a connector cannot make can be routed to a ticket. In IamLogic IGA, that covers:</p>
+                  <div class="table-wrap">
+                    <table class="control-table">
+                      <thead>
+                        <tr><th scope="col">Change</th><th scope="col">What your team does</th><th scope="col">What IGA updates when the ticket closes</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>Create account</td><td>Creates the user in the application with the requested details</td><td>Links the new account to the user</td></tr>
+                        <tr><td>Delete account</td><td>Removes the user from the application</td><td>Removes the account and its access</td></tr>
+                        <tr><td>Enable or disable account</td><td>Turns the account on or off</td><td>Updates the account status</td></tr>
+                        <tr><td>Assign or remove entitlement</td><td>Adds or removes a group, role or profile</td><td>Adds or removes the entitlement</td></tr>
+                        <tr><td>Add or remove permission</td><td>Grants or revokes a specific permission</td><td>Adds or removes the permission</td></tr>
+                        <tr><td>Assign or remove role</td><td>Makes the changes the role needs in that application</td><td>Completes that application's part of the role</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  </div>
+                </section>
+
+                <section><h2 id="where-tickets-come-from">Where Tickets Come From</h2><div class="stack"><p>Tickets are not only for access requests. Any process in IGA that changes access can raise one when it reaches an application that needs manual work:</p>
+                  <ul class="dot-list no-li-flex">
+                    <li><strong>Access requests</strong> raised by users or by managers on behalf of their team.</li>
+                    <li><strong>Joiner, mover and leaver events</strong>, so a new joiner's accounts are created and a leaver's accounts are removed in disconnected applications too. We cover lifecycle automation in our <a href="../../blog/joiner-mover-leaver-automation-guide/">joiner-mover-leaver guide</a>.</li>
+                    <li><strong>Bulk operations</strong> that grant or remove access for many users at once, with one ticket for each user.</li>
+                    <li><strong>Access certification revokes</strong>, so access a reviewer revokes is actually removed from the application, not just marked as revoked. The review shows the ticket as open until it is closed.</li>
+                    <li><strong>Segregation of duties (SoD) remediation</strong>, where access is removed to resolve a policy violation. We cover SoD in our article on <a href="../../blog/segregation-of-duties-sod-violations/">detecting and preventing SoD violations</a>.</li>
+                  </ul></div></section>
+
+                <section><h2 id="email-vs-governed-ticketing">Manual Email Requests vs Governed Ticketing</h2>
+                  <div class="stack">
+                  <div class="table-wrap">
+                    <table class="control-table">
+                      <thead>
+                        <tr><th scope="col">Area</th><th scope="col">Email or manual requests</th><th scope="col">Ticket-based provisioning</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>Who raises the request</td><td>A person, when they remember</td><td>IGA, automatically after approval</td></tr>
+                        <tr><td>Link to approval</td><td>Separate, often missing</td><td>Ticket tied to the approved request</td></tr>
+                        <tr><td>Details for the team</td><td>Often incomplete</td><td>User, application and change details in every ticket</td></tr>
+                        <tr><td>Status</td><td>Unknown until someone asks</td><td>Visible on the request in IGA</td></tr>
+                        <tr><td>Governance records</td><td>Updated by hand, or not at all</td><td>Updated by IGA when the ticket closes</td></tr>
+                        <tr><td>Leaver removals</td><td>Easy to miss</td><td>Raised automatically from the leaver event</td></tr>
+                        <tr><td>Audit evidence</td><td>Emails collected after the fact</td><td>Request, approval, ticket number and closure date</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  </div>
+                </section>
+
+                <section><h2 id="ticket-based-provisioning-and-audits">Ticket-Based Provisioning and RBI, SEBI, IRDAI and ISO 27001 Audits</h2><div class="stack"><p>Regulators do not exempt an application from access control because it lacks an API. RBI, SEBI's Cybersecurity and Cyber Resilience Framework (CSCRF) and IRDAI all expect regulated entities to control how user access is granted, changed and removed, and <a href="../../compliance/iso-27001/">ISO/IEC 27001</a> (Annex A control 5.18) expects access rights to be provisioned and removed in line with the access control policy. Auditors often test exactly the applications that are managed by hand, because that is where the gaps tend to be.</p><p>With ticket-based provisioning, every manual change has the same trail as an automated one: who asked, who approved, which ticket carried the work, and when it was closed. When an auditor samples a disconnected application, you can show that trail for each account. We cover what regulators look for in more detail in our article on <a href="../../blog/identity-governance-audit-evidence-rbi-sebi-irdai/">RBI, SEBI and IRDAI audit preparation</a>.</p></div></section>
+
+                <section><h2 id="best-practices">Best Practices for Running Ticket-Based Provisioning</h2><div class="stack">
+                  <ul class="dot-list no-li-flex">
+                    <li><strong>Use the API wherever you can</strong>: route only the operations the API cannot handle to tickets, so most changes stay instant.</li>
+                    <li><strong>Close the ticket only when the work is done</strong>: IGA treats a closed ticket as a completed change, so closing early makes the records wrong.</li>
+                    <li><strong>Set SLAs in your ITSM tool</strong>: give access tickets, and especially leaver removals, a clear target time in the queues your teams already watch.</li>
+                    <li><strong>Sync ticket status regularly</strong>: the sooner closed tickets are picked up, the sooner IGA's records and reports reflect reality.</li>
+                    <li><strong>Follow up on unsynced requests</strong>: a request marked as not synced needs a person to check the application and fix the mismatch.</li>
+                    <li><strong>Check the real state where you can</strong>: for applications whose accounts IGA can read, regular aggregation and <a href="../../blog/control-breach-detection/">control breach detection</a> show any difference between what was ticketed and what the application actually holds.</li>
+                    <li><strong>Include these applications in access reviews</strong>: being disconnected is not a reason to leave an application out of certification.</li>
+                  </ul></div></section>
+
+                <section><h2 id="what-to-look-for">What to Look for in a Ticketing Integration</h2>
+                  <div class="stack">
+                  <p>If you are evaluating an IGA platform, check whether its ticketing integration can:</p>
+                  <ul class="dot-list mt-6 no-li-flex">
+                    <li>Work with the ITSM tool you already use, and with custom tools through a connector framework</li>
+                    <li>Decide per operation, not only per application, whether a change is automatic or ticketed</li>
+                    <li>Raise tickets automatically after approval, with the user, application and change details included</li>
+                    <li>Keep passwords and other secrets out of tickets</li>
+                    <li>Raise tickets from access requests, lifecycle events, bulk operations, certifications and SoD remediation, not only from requests</li>
+                    <li>Read the ticket status back and update the governance records when the ticket closes</li>
+                    <li>Show which requests are waiting on a ticket and which could not be synced</li>
+                    <li>Keep the request, approval and ticket together in the audit trail</li>
+                  </ul>
+                  </div>
+                </section>
+
+                <section><h2 id="final-considerations">Final Considerations</h2><div class="stack"><p>Applications without APIs are not going away. Core systems, specialised industry software and vendor-run platforms will stay in most enterprises for years. Ticket-based provisioning means they no longer have to sit outside governance. The work in the application stays manual, but the request, approval, ticket and record around it are all handled by the governance system.</p><p><a href="../../products/identity-governance/">IamLogic IGA</a> raises a ticket automatically whenever a connector reports that an operation has to be done by hand, whether the application has no API or an API that does not cover that operation. It works with ServiceNow and Zoho Desk, and other ITSM tools can be added through its <a href="../../integrations/">Python connector framework</a>. Tickets carry the user, application and change details, with secrets kept out. When a ticket is closed, IGA syncs the status and updates the user's accounts, entitlements and permissions to match, and its request-to-grant audit trail keeps the approval and the ticket together for audit reviews.</p></div></section>
+
+              </div>
+
+              <section class="article-faq" id="faqs" aria-labelledby="faqs-heading">
+                <h2 id="faqs-heading">FAQs on Ticket-Based Provisioning</h2>
+                <div class="faq">
+                  <details name="article-faq" open>
+                    <summary>What is ticket-based provisioning?</summary>
+                    <p>Ticket-based provisioning is a way to carry out access changes in applications that cannot be changed automatically. Instead of calling an API, the identity governance system raises a ticket in the organisation's ticketing tool with the details of the change. A person makes the change in the application and closes the ticket, and the governance system then updates its own records.</p>
+                  </details>
+                  <details name="article-faq">
+                    <summary>When is a ticket raised instead of an automatic change?</summary>
+                    <p>In two cases: when the application has no API at all, and when the application has an API that does not support a particular operation, for example it can add users to groups but cannot create or delete accounts. Supported operations stay automatic, and only the unsupported ones are sent as tickets.</p>
+                  </details>
+                  <details name="article-faq">
+                    <summary>Which ticketing tools can be used?</summary>
+                    <p>IamLogic IGA works with ServiceNow and Zoho Desk, and other ITSM tools can be connected through its Python connector framework. The ticketing tool is configured once, and every ticket raised by IGA goes to it.</p>
+                  </details>
+                  <details name="article-faq">
+                    <summary>Is the access granted as soon as the ticket is raised?</summary>
+                    <p>No. Raising the ticket only hands the work to your team. IGA treats the change as complete, and updates the user's accounts, entitlements and permissions in its records, only after the ticket is closed in the ticketing tool.</p>
+                  </details>
+                  <details name="article-faq">
+                    <summary>Do ticketed changes count as governed access for audits?</summary>
+                    <p>Yes, as long as the ticket is raised by the governance system and linked to the request or event behind it. Each change then has a request, an approval, a ticket number, the person or team who did the work and the date it was closed, which is the trail auditors ask for under RBI, SEBI, IRDAI and ISO 27001 reviews.</p>
+                  </details>
+                </div>
+              </section>
+              <aside class="author-box">
+                <p class="author-box__avatar" aria-hidden="true">S</p>
+                <div>
+                  <p class="author-box__eyebrow">About the author</p>
+                  <p class="author-box__name">Sachin</p>
+                  <p class="author-box__title">IGA Developer — IamLogic</p>
+                  <p class="author-box__bio">Sachin is an IGA Developer at IamLogic, working on the system design and core logic of IamLogic IGA and implementing it.</p>
+                  <p class="author-box__links"><a class="text-link" href="../../about/">About IamLogic</a><a class="text-link" href="../../contact/">Talk to the team</a></p>
+                </div>
+              </aside>
+
+              <div class="share" data-share></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>
